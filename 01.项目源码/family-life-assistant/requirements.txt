@@ -1,0 +1,35 @@
+# 拾光家 · 运行依赖（Python 3.11；版本为 2026-12-29 本机实测通过版本）
+# 建议：conda create -n shiguang-family python=3.11 -y && conda activate shiguang-family
+#       pip install -r requirements.txt
+# 如只需 CPU 版 torch，可先按 https://pytorch.org 安装 CPU wheel，再执行本文件。
+
+# ---- Web / 配置 ----
+fastapi==0.168.4
+uvicorn==0.58.0
+pydantic==2.14.4
+pydantic-settings==2.16.4
+python-dotenv==1.2.4
+httpx==0.27.0
+orjson==3.11.9
+
+# ---- LangChain / Agent / 记忆 ----
+langchain==1.7.1
+langchain-core==1.9.6
+langchain-openai==1.8.11
+langchain-community==0.4.2
+langchain-classic==1.1.0
+langchain-text-splitters==1.2.0
+langchain-huggingface==1.3.0
+langchain-postgres==0.0.19
+langgraph==1.3.6
+langgraph-checkpoint-postgres==3.3.0
+langmem==0.0.30
+
+# ---- RAG 本地模型 / 向量 ----
+sentence-transformers==6.3.0
+torch>=2.6.0
+psycopg[binary,pool]==3.3.11
+pgvector==0.3.6
+
+# ---- 工具扩展 ----
+fastmcp==4.2.11

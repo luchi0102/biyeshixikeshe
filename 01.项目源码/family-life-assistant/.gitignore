@@ -1,0 +1,36 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+.venv/
+venv/
+
+# node / nuxt
+node_modules/
+.nuxt/
+.output/
+.nitro/
+.cache/
+
+# runtime artifacts
+backend/logs/
+*.log
+!docs/evidence/*.log
+!docs/evidence/**/*.log
+.runtime/
+models/
+*.part
+
+# local screenshots / previews
+frontend/.preview-tools/
+frontend/.preview/
+
+# evidence is intentionally tracked (test logs, outbox); keep
+!docs/evidence/

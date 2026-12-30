@@ -1,0 +1,18 @@
+小组代码仓库链接
+================
+
+小组代码仓库地址：
+https://github.com/luchi0102/biyeshixikeshe.git
+
+说明：本交付物中已包含完整可运行源码 `01.项目源码/family-life-assistant/`（含 `package-lock.json`、数据、测试、证据、截图与构建脚本），不上传任何 `.env`、API Key、QQ 邮箱授权码、模型权重、`node_modules`、`.nuxt`、`.output`。
+
+如需把本交付物推送到该仓库（在交付物根目录执行）：
+  git init
+  git add .
+  git commit -m "feat: 拾光家——基于 LangChain 与 RAG 的家庭生活小助手"
+  git branch -M main
+  git remote add origin https://github.com/luchi0102/biyeshixikeshe.git
+  git push -u origin main
+
+已通过 `.gitignore` 排除：.env、models/、node_modules/、.nuxt/、.output/、.preview/、__pycache__/ 等。
+仓库地址已填写为小组实际仓库；不要把真实 API Key / 授权码写进代码或仓库。

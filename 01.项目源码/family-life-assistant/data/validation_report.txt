@@ -1,0 +1,170 @@
+拾光家 · 家庭资料库数据校验报告
+================================================================
+校验对象：01.项目源码/family-life-assistant/data/
+校验脚本：validate_data.py（仅使用 Python 标准库）
+生成时间：2026-12-29 09:20:02
+说明：本报告由 validate_data.py 自动生成，重新运行会覆盖本文件。
+      所有人物、电话、邮箱、地址、医疗与订单信息均为虚构演示资料。
+
+【一、文件清单与编码】
+  [PASS] 文件存在、UTF-8 无 BOM：family_handbook.md：42,684 bytes，SHA-256 短指纹 cc9d1424fca7
+  [PASS] 文件存在、UTF-8 无 BOM：family_handbook.json：50,355 bytes，SHA-256 短指纹 217672f3497a
+  [PASS] 文件存在、UTF-8 无 BOM：family_members.json：3,479 bytes，SHA-256 短指纹 8b6a1c1302bb
+  [PASS] 文件存在、UTF-8 无 BOM：home_config.json：15,123 bytes，SHA-256 短指纹 9e8a818536c9
+  [PASS] 文件存在、UTF-8 无 BOM：build_handbook_json.py：8,530 bytes，SHA-256 短指纹 708c02fffd96
+  [PASS] 文件存在、UTF-8 无 BOM：validate_data.py：72,517 bytes，SHA-256 短指纹 3dfa6093d788
+  [PASS] 文件存在、UTF-8 无 BOM：README.md：30,441 bytes，SHA-256 短指纹 04da8e94f5c8
+  本报告输出：validation_report.txt（运行本脚本时自动写入）
+
+【二、中文字符统计（要求 ≥ 8000，目标约 10,000–12,000）】
+  family_handbook.md 总字符数（含标点、数字、Markdown）：17,786
+  全文中文字符数（汉字，含标题）：10,889
+  正文中文字符数（汉字，不含 Markdown 标题行）：10,469
+  [PASS] 全文中文字符数 ≥ 8000：10,889 个汉字
+  [PASS] 正文中文字符数 ≥ 8000：10,469 个汉字
+  [PASS] 中文字符数位于建议目标区间 10,000–12,000：10,889 个汉字（区间内）
+
+【三、禁词扫描】
+  扫描范围：family_handbook.md、family_handbook.json、family_members.json、home_config.json、README.md、build_handbook_json.py
+  说明：禁词表共 6 项，定义在 validate_data.py 中；脚本自身与本报告不参与扫描。
+        报告不打印禁词原词，失败时以 Unicode 码点定位。
+  [PASS] 禁词列表零命中（6/6 项）：共扫描 6 个文本文件，命中 0 次
+  库外问题（与家庭资料无关的话题）所需内容：不存在对应事实，可由 RAG fallback 严格拒答。
+
+【四、JSON 合法性与编码】
+  [PASS] family_handbook.json 为合法 JSON（UTF-8 无 BOM、无重复键）：顶层 5 个键，24,935 字符
+  [PASS] family_members.json 为合法 JSON（UTF-8 无 BOM、无重复键）：顶层 3 个键，2,641 字符
+  [PASS] home_config.json 为合法 JSON（UTF-8 无 BOM、无重复键）：顶层 12 个键，12,347 字符
+
+【五、家庭成员数据（family_members.json）】
+  [PASS] family_name 与 canon 一致：张先生一家
+  [PASS] 成员数量为 5：实际 5
+  [PASS] 成员 id 完整且顺序正确：['dad', 'mom', 'child', 'grandpa', 'grandma']
+  [PASS] 必需字段齐全（14 个字段 + dietary_notes/health_notes）：5 位成员全部具备
+  [PASS] 身份、生日、年龄、职业、偏好与 canon 一致：role/name/age/occupation/interests/allergies/thread_id 全部一致
+  [PASS] 年龄按 2026-12-28 计算与 canon 一致：41 / 39 / 9 / 68 / 66 岁
+  [PASS] 品牌色与头像分配正确（赤陶/玫瑰/暖金/森林绿/鼠尾草）：dad #D86F45 赤陶橙、mom #C97B84 玫瑰、child #E7B15F 暖金、grandpa #213C33 森林绿、grandma #8FA897 鼠尾草绿；头像 张/李/雨/张/王
+  [PASS] 邮箱均为 example.com，电话均为 0000 虚构号段：6 个邮箱均为保留域名；4 个手机号为 138-0000-xxxx，小雨无手机（联系家长）
+  [PASS] 成员关键字段、兴趣与过敏项均可在手册 md 中检索到：姓名/生日/邮箱/电话/职业/兴趣/过敏全部命中
+    - dad     张明远（爸爸）｜41 岁｜1985-10-16｜138-0000-0101｜zhang.mingyuan@example.com
+    - mom     李婉清（妈妈）｜39 岁｜1987-05-08｜138-0000-0102｜li.wanqing@example.com
+    - child   张小雨（孩子）｜9 岁｜2017-09-02｜无（联系家长）｜zhang.xiaoyu@example.com
+    - grandpa 张建国（爷爷）｜68 岁｜1958-08-20｜138-0000-0104｜zhang.jianguo@example.com
+    - grandma 王秀兰（奶奶）｜66 岁｜1960-11-03｜138-0000-0105｜wang.xiulan@example.com
+  字段：id、role、name、avatar、color、tagline、email、phone、birthday、age、occupation、interests、allergies、thread_id，另附 dietary_notes、health_notes。
+
+【六、手册结构、md ↔ JSON 对应与检索标签】
+  [PASS] md 总标题为《拾光家·家庭生活手册》：拾光家·家庭生活手册
+  [PASS] md 章节层级可完整解析（无未归属正文/未知标题）：## 章、### 节层级规范
+  [PASS] md 共 12 章：实际 12 章
+  [PASS] md 共 28 节：实际 28 节（与 API_CONTRACT 示例的 sections=28 一致）
+  [PASS] 12 章题目与预期一致：家庭成员与通讯录；常用药品与用药说明；缴费、账单与家庭预算；家电保修与维修；孩子学校与兴趣班；寒假旅行：西双版纳亲子五日游；一周菜单与家常菜谱；家务分工与家庭规则；家庭安全与应急；家庭网络与智能设备；重要资料与信息安全；家庭活动与年度计划
+  [PASS] 章序号（第一章…第十二章）与节编号（1.1…12.1）连续：1.1 … 12.1
+  [PASS] 顶层字段为 family_name/version/source/disclaimer/chapters：['family_name', 'version', 'source', 'disclaimer', 'chapters']
+  [PASS] family_name 正确：张先生一家
+  [PASS] version 为 1.0.0：1.0.0
+  [PASS] source 指向 family_handbook.md：family_handbook.md
+  [PASS] disclaimer 含“虚构演示资料，不构成医疗建议”：本手册为虚构演示资料，不构成医疗建议，仅作为家庭内部提醒；所有人物、电话、邮箱、地址、医疗与订单信息均为虚构，仅用于课程
+  [PASS] JSON 共 12 章：实际 12 章
+  [PASS] JSON 章/节字段、id、number、title 与顺序完整：ch-01…ch-12，每节 {id,title,content,tags}
+  [PASS] JSON 共 28 节：实际 28 节
+  [PASS] 每节 tags 为 2–6 个不重复检索关键词：28 节 tags 均合规（共 146 个标签）
+  [PASS] 全部小节标签数量在 2–6 之间：28/28 节合规
+  [PASS] md 与 family_handbook.json 逐章逐节严格对应（标题 + 正文）：12 章 / 28 节标题、正文全部逐字一致
+  小节正文中文字符：最少 207，最多 537，平均 364.6；合计 10,210
+  [PASS] 每个小节正文均不少于 100 个汉字（避免碎片化）：最小小节 207 字
+  导语与声明（md 首部，不计入 JSON 小节）：268 个汉字
+  handbook JSON 正文总中文字符：10,210
+
+【七、关键事实覆盖与检索重复】
+  [PASS] 关键事实「家庭与成员」：20/20 条在 md 与 handbook JSON 中命中
+  [PASS] 关键事实「生日与纪念日」：13/13 条在 md 与 handbook JSON 中命中
+  [PASS] 关键事实「联系电话」：27/27 条在 md 与 handbook JSON 中命中
+  [PASS] 关键事实「邮箱」：6/6 条在 md 与 handbook JSON 中命中
+  [PASS] 关键事实「药品与健康」：36/36 条在 md 与 handbook JSON 中命中
+  [PASS] 关键事实「金额与预算」：23/23 条在 md 与 handbook JSON 中命中
+  [PASS] 关键事实「日期」：37/37 条在 md 与 handbook JSON 中命中
+  [PASS] 关键事实「型号、户号与账号」：25/25 条在 md 与 handbook JSON 中命中
+  [PASS] 关键事实「学校、旅行与地点」：20/20 条在 md 与 handbook JSON 中命中
+  [PASS] 关键事实「规则与时间」：25/25 条在 md 与 handbook JSON 中命中
+  [PASS] 关键事实「声明与提醒」：3/3 条在 md 与 handbook JSON 中命中
+  [PASS] 关键事实全覆盖（共 235 条字符串）：全部命中
+  [PASS] 关键实体/数字/日期/药名/型号/电话/金额在 md 中重复出现（≥2 次）：苯磺酸氨氯地平片×3；二甲双胍片×3；布洛芬混悬液×5；氯雷他定片×3；HE-0000-2203×2；SJZ-0000-1024×2；RQ-0000-2203×2；WY-3-2-502×2；CW-B2-217×2；400-822-8228×3；400-699-9999×3；BCD-501WGHFD14S9U1×3；TG100V88WMUIADY5×2；ShiguangHome×2；Family2026!×2；Shiguang-Guest×2；Welcome2026×2；2027-01-10×3；2027-01-08×2；2027-01-29×2；2027-01-30×2；20,000 元×3；18,600 元×2；30,000 元×2；10,000 元×3；540 元×5；博雅琴行×2
+  重复项共 27 个，均 ≥2 次；完整计数：苯磺酸氨氯地平片 3，二甲双胍片 3，布洛芬混悬液 5，氯雷他定片 3，HE-0000-2203 2，SJZ-0000-1024 2，RQ-0000-2203 2，WY-3-2-502 2，CW-B2-217 2，400-822-8228 3，400-699-9999 3，BCD-501WGHFD14S9U1 3，TG100V88WMUIADY5 2，ShiguangHome 2，Family2026! 2，Shiguang-Guest 2，Welcome2026 2，2027-01-10 3，2027-01-08 2，2027-01-29 2，2027-01-30 2，20,000 元 3，18,600 元 2，30,000 元 2，10,000 元 3，540 元 5，博雅琴行 2
+
+【八、测试口径命中（canon 第 13 节，原文编号 1–14 共 14 条）】
+  说明：canon 第 13 节实际列出 14 条编号问题（1–14）；任务描述中的“13 条”应指该节，本表按原文 14 条逐条校验，确保无遗漏。
+  [PASS] T01 老人的降压药怎么吃：11/11 关键词命中；所属小节 2.2
+  [PASS] T02 奶奶的降糖药与药物过敏：7/7 关键词命中；所属小节 2.3
+  [PASS] T03 孩子发烧退烧药怎么用：10/10 关键词命中；所属小节 2.5
+  [PASS] T04 妈妈的花粉过敏与春季防护：9/9 关键词命中；所属小节 2.4
+  [PASS] T05 电费几号交、户号是什么：6/6 关键词命中；所属小节 3.1+3.2
+  [PASS] T06 物业费什么时候交、一季度多少钱：6/6 关键词命中；所属小节 3.1+3.2
+  [PASS] T07 孩子周三安排与钢琴课时间：7/7 关键词命中；所属小节 5.1+5.2
+  [PASS] T08 洗衣机坏了打什么电话：7/7 关键词命中；所属小节 4.1+4.2
+  [PASS] T09 冰箱是否还在保修期：7/7 关键词命中；所属小节 4.1
+  [PASS] T10 寒假旅行去哪、几天、预算多少：8/8 关键词命中；所属小节 6.1+6.2
+  [PASS] T11 番茄牛腩怎么做、爸爸能吃吗：9/9 关键词命中；所属小节 7.1
+  [PASS] T12 燃气泄漏怎么办：8/8 关键词命中；所属小节 9.1
+  [PASS] T13 家庭 WiFi 密码是多少：5/5 关键词命中；所属小节 10.1
+  [PASS] T14 小雨对什么过敏、不吃什么：4/4 关键词命中；所属小节 1.2+2.5
+  [PASS] 14 条测试口径全部可命中且位于对应小节：14/14 条通过
+  答案分布：T01→2.2，T02→2.3，T03→2.5，T04→2.4，T05/T06→3.1–3.2，T07→5.1–5.2，T08→4.1–4.2，T09→4.1，T10→6.1–6.2，T11→7.1，T12→9.1，T13→10.1，T14→1.2/2.5；其余关键事实分散于全篇各节。
+
+【九、home_config.json 校验】
+  [PASS] family_name 正确：张先生一家
+  [PASS] 必需顶层字段存在：weekly_schedule：存在
+  [PASS] 必需顶层字段存在：upcoming_rules：存在
+  [PASS] 必需顶层字段存在：anniversaries：存在
+  [PASS] 必需顶层字段存在：quick_prompts：存在
+  [PASS] 必需顶层字段存在：today_weather_fallback：存在
+  [PASS] weekday_order / weekday_labels 规范（monday…sunday）：周一至周日映射齐全
+  [PASS] weekly_schedule：周一至周日各 3–4 条，字段 time/title/tag/member_id/status 合规：共 28 条：monday 4 条，tuesday 4 条，wednesday 4 条，thursday 4 条，friday 4 条，saturday 4 条，sunday 4 条
+  [PASS] weekly_schedule 恰好覆盖周一至周日 7 天：['friday', 'monday', 'saturday', 'sunday', 'thursday', 'tuesday', 'wednesday']
+  [PASS] 关键日程覆盖（爷爷服药、接小雨、作业辅导、周三钢琴课全链路、足球、大扫除等）：07:30 爷爷服药×7；16:10 接小雨（周一/二/四）；19:00 作业辅导；周三 16:40→17:10→17:30→18:30；周五 15:40/16:30
+  [PASS] 每天 07:30 均安排爷爷早餐后服降压药：7/7 天
+  [PASS] daily_medications 补充 3 条（07:30 爷爷、08:00 与 19:30 奶奶）：3 条
+  [PASS] health_checks 补充 2 条（周一/三/五 08:00 爷爷测血压；每天 06:30–07:00 奶奶测空腹血糖）：2 条
+  [PASS] upcoming_rules 覆盖缴费、复诊、家长会、旅行等（≥8 条）：实际 18 条
+  [PASS] upcoming_rules 字段与规则结构合规（date 或 rule+schedule，amount/tag 齐全）：18 条规则结构正确
+  [PASS] 必备 upcoming 规则齐全（水费/电费/燃气费/物业+车位/爷爷复诊/家长会/旅行）：7 类必备规则全部存在
+  [PASS] 核心规则数值与日期正确（水 10 / 电 15 / 燃气 20 / 物业 540 / 复诊最后一个周五 / 家长会 / 旅行）：全部与 canon 一致
+  [PASS] 周期规则以 2026-12-28 为锚点计算下一次日期全部正确：11 条周期规则计算通过
+    - 水费 → 2027-01-10
+    - 电费 → 2027-01-15
+    - 燃气费 → 2027-01-20
+    - 物业费及车位管理费 → 2027-01-10
+    - 张明远手机套餐（自动扣款） → 2026-12-28
+    - 联通宽带（自动扣款） → 2026-12-30
+    - 小雨学校餐费 → 2027-01-05
+    - 爷爷复诊续方 · 李静医生 → 2027-01-29
+    - 家庭会议 → 2027-01-03
+    - 家庭日 → 2027-01-31
+    - 全家年度体检 → 2027-10-01
+  [PASS] 一次性日期正确（家长会 2027-01-08、寒假 01-24/02-22、旅行待办 01-25/26/28、出发 01-30）：7 条一次性日期全部正确
+  [PASS] 关键日期的星期自洽（家长会周五、旅行周六、复诊为 1 月最后一个周五等）：2027-01-08 周五、2027-01-29 为 1 月最后一个周五、2027-01-03 首个周日、2027-01-31 末个周日
+  [PASS] anniversaries 共 6 条（5 位成员生日 + 父母结婚纪念日）：实际 6 条
+  [PASS] 周年纪念日与成员生日、手册一致（含 next_date 2027 年 occurrence）：5 个生日 + 2011-05-20 结婚纪念日，next_date 全部为 2027 年对应日期
+  [PASS] quick_prompts 共 6 条：实际 6 条
+  [PASS] quick_prompts 覆盖天气/爷爷降压药/缴费/旅行/番茄牛腩/给妈妈发提醒邮件 6 个主题，icon 合法：6 个主题各 1 条；icon：umbrella/pill/receipt/sparkles/book/mail
+  快捷提问标签：明天要带伞吗？ ｜ 爷爷的降压药怎么吃？ ｜ 这个月还有哪些账单？ ｜ 寒假旅行怎么安排？ ｜ 番茄牛腩怎么做？ ｜ 给妈妈发提醒邮件
+  [PASS] today_weather_fallback 字段对齐 API today_weather（石家庄、晴、-3~6℃、sunny）：石家庄 · 晴 · -3~6℃ · sunny
+
+【十、README、再生成与校验命令】
+  [PASS] README.md 存在且可读：18,217 字符
+  [PASS] README 文件清单覆盖全部交付文件：7 个文件名全部提及
+  [PASS] README 含再生成与校验命令：包含 build_handbook_json.py 与 validate_data.py 运行说明
+  [PASS] README 注明虚构演示与非医疗建议：已注明
+  [PASS] build_handbook_json.py 可解析且以 md 为输入、json 为输出：6,760 字符
+  [PASS] validate_data.py 语法可解析：ast.parse 通过
+  推荐命令（在 data/ 目录下）：
+    - python -X utf8 build_handbook_json.py     # 从 md 重建 family_handbook.json
+    - python -X utf8 validate_data.py            # 重新运行全部校验并覆盖 validation_report.txt
+
+【十一、校验结论】
+  结果：全部通过（PASS）— 共 100 项检查，100 项通过，0 项失败。
+
+结论：family_handbook.md 与 family_handbook.json、family_members.json、home_config.json 一致，
+      满足中文 ≥ 8000 字、禁词零命中、结构完整、关键事实与 14 条测试口径全部命中的验收要求。
+
+附：所有人物、电话、邮箱、地址、医疗与订单信息均为虚构演示资料，不构成医疗建议。

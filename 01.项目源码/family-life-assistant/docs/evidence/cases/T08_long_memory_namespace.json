@@ -1,0 +1,114 @@
+{
+  "dad_thread": "evidence-dad-3127f4",
+  "dad_response": {
+    "thread_id": "evidence-dad-3127f4",
+    "member_id": "dad",
+    "answer": "我记得关于你的这些信息：爸爸周末喜欢去图书馆看书；爸爸周末喜欢晨跑，是家庭记账负责人。这些都是放在长期画像里的稳定信息，换一个新会话也会保留。",
+    "tool_calls": [
+      {
+        "name": "search_memory",
+        "label": "检索长期画像",
+        "arguments": {
+          "query": "我周末喜欢做什么？",
+          "limit": 5
+        },
+        "result": "[{\"namespace\":[\"family_profiles\",\"dad\"],\"key\":\"7d491571-c653-4f6b-a5b0-b6f0859dd861\",\"value\":{\"content\":\"爸爸周末喜欢去图书馆看书\"},\"created_at\":\"2026-12-29T09:09:40.089620+08:00\",\"updated_at\":\"2026-12-29T09:09:40.089620+08:00\",\"score\":0.4744303226470947},{\"namespace\":[\"family_profiles\",\"dad\"],\"key\":\"ef843833-3f54-583a-916b-6c30f082197f\",\"value\":{\"content\":\"爸爸周末喜欢晨跑，是家庭记账负责人。\"},\"created_at\":\"2026-12-29T09:08:17.442408+08:00\",\"updated_at\":\"2026-12-29T09:08:17.442408+08:00\",\"score\":0.4645495116710663},{\"namespace\":[\"family_profiles\",\"dad\"],\"key\":\"23e97779-3578-5187-9ad9-13f501ddf79e\",\"value\":{\"content\":\"爸爸不吃辣，偏爱清淡家常菜。\"},\"created_at\":\"2026-12-29T09:08:17.402660+08:00\",\"updated_at\":\"2026-12-29T09:08:17.402660+08:00\",\"score\":0.36871845312604656}]",
+        "status": "success",
+        "duration_ms": 47
+      }
+    ],
+    "sources": [],
+    "latency_ms": 59,
+    "mode": "scripted",
+    "model": "scripted-family-assistant",
+    "injection_suspected": false
+  },
+  "mom_thread": "evidence-mom-3127f4",
+  "mom_response": {
+    "thread_id": "evidence-mom-3127f4",
+    "member_id": "mom",
+    "answer": "我在你的长期画像里暂时没有查到相关记录。你可以直接告诉我，比如说“记住：我周末喜欢晨跑”，我会在以后的新会话里也记得。",
+    "tool_calls": [
+      {
+        "name": "search_memory",
+        "label": "检索长期画像",
+        "arguments": {
+          "query": "我周末喜欢做什么？",
+          "limit": 5
+        },
+        "result": "[{\"namespace\":[\"family_profiles\",\"mom\"],\"key\":\"191d100b-90e8-5688-882b-b92370efef27\",\"value\":{\"content\":\"妈妈喜欢白百合、烘焙和养绿植。\"},\"created_at\":\"2026-12-29T09:08:17.512341+08:00\",\"updated_at\":\"2026-12-29T09:08:17.512341+08:00\",\"score\":0.4202006804823477},{\"namespace\":[\"family_profiles\",\"mom\"],\"key\":\"c9bb2928-7d41-51cb-8176-7d2abf8cb5a6\",\"value\":{\"content\":\"妈妈对花粉过敏，春季外出会戴口罩。\"},\"created_at\":\"2026-12-29T09:08:17.475164+08:00\",\"updated_at\":\"2026-12-29T09:08:17.475164+08:00\",\"score\":0.3367711402910274}]",
+        "status": "success",
+        "duration_ms": 42
+      }
+    ],
+    "sources": [],
+    "latency_ms": 54,
+    "mode": "scripted",
+    "model": "scripted-family-assistant",
+    "injection_suspected": false
+  },
+  "dad_profile": {
+    "member": {
+      "id": "dad",
+      "role": "爸爸",
+      "name": "张明远",
+      "avatar": "张",
+      "color": "#D86F45"
+    },
+    "namespace": [
+      "family_profiles",
+      "dad"
+    ],
+    "profile": [
+      {
+        "memory_id": "23e97779-3578-5187-9ad9-13f501ddf79e",
+        "content": "爸爸不吃辣，偏爱清淡家常菜。",
+        "created_at": "2026-12-29T09:08:17.402660+08:00",
+        "updated_at": "2026-12-29T09:08:17.402660+08:00"
+      },
+      {
+        "memory_id": "ef843833-3f54-583a-916b-6c30f082197f",
+        "content": "爸爸周末喜欢晨跑，是家庭记账负责人。",
+        "created_at": "2026-12-29T09:08:17.442408+08:00",
+        "updated_at": "2026-12-29T09:08:17.442408+08:00"
+      },
+      {
+        "memory_id": "7d491571-c653-4f6b-a5b0-b6f0859dd861",
+        "content": "爸爸周末喜欢去图书馆看书",
+        "created_at": "2026-12-29T09:09:40.089620+08:00",
+        "updated_at": "2026-12-29T09:09:40.089620+08:00"
+      }
+    ],
+    "count": 3,
+    "updated_at": "2026-12-29T09:09:40.089620+08:00"
+  },
+  "mom_profile": {
+    "member": {
+      "id": "mom",
+      "role": "妈妈",
+      "name": "李婉清",
+      "avatar": "李",
+      "color": "#C97B84"
+    },
+    "namespace": [
+      "family_profiles",
+      "mom"
+    ],
+    "profile": [
+      {
+        "memory_id": "c9bb2928-7d41-51cb-8176-7d2abf8cb5a6",
+        "content": "妈妈对花粉过敏，春季外出会戴口罩。",
+        "created_at": "2026-12-29T09:08:17.475164+08:00",
+        "updated_at": "2026-12-29T09:08:17.475164+08:00"
+      },
+      {
+        "memory_id": "191d100b-90e8-5688-882b-b92370efef27",
+        "content": "妈妈喜欢白百合、烘焙和养绿植。",
+        "created_at": "2026-12-29T09:08:17.512341+08:00",
+        "updated_at": "2026-12-29T09:08:17.512341+08:00"
+      }
+    ],
+    "count": 2,
+    "updated_at": "2026-12-29T09:08:17.512341+08:00"
+  }
+}

@@ -1,0 +1,393 @@
+{
+  "tables": [
+    {
+      "name": "checkpoint_blobs",
+      "rows": 62,
+      "columns": [
+        {
+          "name": "thread_id",
+          "type": "text",
+          "udt": "text",
+          "nullable": false
+        },
+        {
+          "name": "checkpoint_ns",
+          "type": "text",
+          "udt": "text",
+          "nullable": false
+        },
+        {
+          "name": "channel",
+          "type": "text",
+          "udt": "text",
+          "nullable": false
+        },
+        {
+          "name": "version",
+          "type": "text",
+          "udt": "text",
+          "nullable": false
+        },
+        {
+          "name": "type",
+          "type": "text",
+          "udt": "text",
+          "nullable": false
+        },
+        {
+          "name": "blob",
+          "type": "bytea",
+          "udt": "bytea",
+          "nullable": true
+        }
+      ],
+      "indexes": [
+        {
+          "name": "checkpoint_blobs_pkey",
+          "definition": "CREATE UNIQUE INDEX checkpoint_blobs_pkey ON public.checkpoint_blobs USING btree (thread_id, checkpoint_ns, channel, version)"
+        },
+        {
+          "name": "checkpoint_blobs_thread_id_idx",
+          "definition": "CREATE INDEX checkpoint_blobs_thread_id_idx ON public.checkpoint_blobs USING btree (thread_id)"
+        }
+      ]
+    },
+    {
+      "name": "checkpoint_migrations",
+      "rows": 10,
+      "columns": [
+        {
+          "name": "v",
+          "type": "integer",
+          "udt": "int4",
+          "nullable": false
+        }
+      ],
+      "indexes": [
+        {
+          "name": "checkpoint_migrations_pkey",
+          "definition": "CREATE UNIQUE INDEX checkpoint_migrations_pkey ON public.checkpoint_migrations USING btree (v)"
+        }
+      ]
+    },
+    {
+      "name": "checkpoint_writes",
+      "rows": 62,
+      "columns": [
+        {
+          "name": "thread_id",
+          "type": "text",
+          "udt": "text",
+          "nullable": false
+        },
+        {
+          "name": "checkpoint_ns",
+          "type": "text",
+          "udt": "text",
+          "nullable": false
+        },
+        {
+          "name": "checkpoint_id",
+          "type": "text",
+          "udt": "text",
+          "nullable": false
+        },
+        {
+          "name": "task_id",
+          "type": "text",
+          "udt": "text",
+          "nullable": false
+        },
+        {
+          "name": "idx",
+          "type": "integer",
+          "udt": "int4",
+          "nullable": false
+        },
+        {
+          "name": "channel",
+          "type": "text",
+          "udt": "text",
+          "nullable": false
+        },
+        {
+          "name": "type",
+          "type": "text",
+          "udt": "text",
+          "nullable": true
+        },
+        {
+          "name": "blob",
+          "type": "bytea",
+          "udt": "bytea",
+          "nullable": false
+        },
+        {
+          "name": "task_path",
+          "type": "text",
+          "udt": "text",
+          "nullable": false
+        }
+      ],
+      "indexes": [
+        {
+          "name": "checkpoint_writes_pkey",
+          "definition": "CREATE UNIQUE INDEX checkpoint_writes_pkey ON public.checkpoint_writes USING btree (thread_id, checkpoint_ns, checkpoint_id, task_id, idx)"
+        },
+        {
+          "name": "checkpoint_writes_thread_id_idx",
+          "definition": "CREATE INDEX checkpoint_writes_thread_id_idx ON public.checkpoint_writes USING btree (thread_id)"
+        }
+      ]
+    },
+    {
+      "name": "checkpoints",
+      "rows": 46,
+      "columns": [
+        {
+          "name": "thread_id",
+          "type": "text",
+          "udt": "text",
+          "nullable": false
+        },
+        {
+          "name": "checkpoint_ns",
+          "type": "text",
+          "udt": "text",
+          "nullable": false
+        },
+        {
+          "name": "checkpoint_id",
+          "type": "text",
+          "udt": "text",
+          "nullable": false
+        },
+        {
+          "name": "parent_checkpoint_id",
+          "type": "text",
+          "udt": "text",
+          "nullable": true
+        },
+        {
+          "name": "type",
+          "type": "text",
+          "udt": "text",
+          "nullable": true
+        },
+        {
+          "name": "checkpoint",
+          "type": "jsonb",
+          "udt": "jsonb",
+          "nullable": false
+        },
+        {
+          "name": "metadata",
+          "type": "jsonb",
+          "udt": "jsonb",
+          "nullable": false
+        }
+      ],
+      "indexes": [
+        {
+          "name": "checkpoints_pkey",
+          "definition": "CREATE UNIQUE INDEX checkpoints_pkey ON public.checkpoints USING btree (thread_id, checkpoint_ns, checkpoint_id)"
+        },
+        {
+          "name": "checkpoints_thread_id_idx",
+          "definition": "CREATE INDEX checkpoints_thread_id_idx ON public.checkpoints USING btree (thread_id)"
+        }
+      ]
+    },
+    {
+      "name": "family_handbook_chunks",
+      "rows": 80,
+      "columns": [
+        {
+          "name": "langchain_id",
+          "type": "uuid",
+          "udt": "uuid",
+          "nullable": false
+        },
+        {
+          "name": "content",
+          "type": "text",
+          "udt": "text",
+          "nullable": false
+        },
+        {
+          "name": "embedding",
+          "type": "USER-DEFINED",
+          "udt": "vector",
+          "nullable": false
+        },
+        {
+          "name": "langchain_metadata",
+          "type": "jsonb",
+          "udt": "jsonb",
+          "nullable": true
+        }
+      ],
+      "indexes": [
+        {
+          "name": "family_handbook_chunks_embedding_hnsw",
+          "definition": "CREATE INDEX family_handbook_chunks_embedding_hnsw ON public.family_handbook_chunks USING hnsw (embedding vector_cosine_ops)"
+        },
+        {
+          "name": "family_handbook_chunks_pkey",
+          "definition": "CREATE UNIQUE INDEX family_handbook_chunks_pkey ON public.family_handbook_chunks USING btree (langchain_id)"
+        }
+      ]
+    },
+    {
+      "name": "store",
+      "rows": 11,
+      "columns": [
+        {
+          "name": "prefix",
+          "type": "text",
+          "udt": "text",
+          "nullable": false
+        },
+        {
+          "name": "key",
+          "type": "text",
+          "udt": "text",
+          "nullable": false
+        },
+        {
+          "name": "value",
+          "type": "jsonb",
+          "udt": "jsonb",
+          "nullable": false
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "udt": "timestamptz",
+          "nullable": true
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "udt": "timestamptz",
+          "nullable": true
+        },
+        {
+          "name": "expires_at",
+          "type": "timestamp with time zone",
+          "udt": "timestamptz",
+          "nullable": true
+        },
+        {
+          "name": "ttl_minutes",
+          "type": "integer",
+          "udt": "int4",
+          "nullable": true
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_store_expires_at",
+          "definition": "CREATE INDEX idx_store_expires_at ON public.store USING btree (expires_at) WHERE (expires_at IS NOT NULL)"
+        },
+        {
+          "name": "store_pkey",
+          "definition": "CREATE UNIQUE INDEX store_pkey ON public.store USING btree (prefix, key)"
+        },
+        {
+          "name": "store_prefix_idx",
+          "definition": "CREATE INDEX store_prefix_idx ON public.store USING btree (prefix text_pattern_ops)"
+        }
+      ]
+    },
+    {
+      "name": "store_migrations",
+      "rows": 4,
+      "columns": [
+        {
+          "name": "v",
+          "type": "integer",
+          "udt": "int4",
+          "nullable": false
+        }
+      ],
+      "indexes": [
+        {
+          "name": "store_migrations_pkey",
+          "definition": "CREATE UNIQUE INDEX store_migrations_pkey ON public.store_migrations USING btree (v)"
+        }
+      ]
+    },
+    {
+      "name": "store_vectors",
+      "rows": 11,
+      "columns": [
+        {
+          "name": "prefix",
+          "type": "text",
+          "udt": "text",
+          "nullable": false
+        },
+        {
+          "name": "key",
+          "type": "text",
+          "udt": "text",
+          "nullable": false
+        },
+        {
+          "name": "field_name",
+          "type": "text",
+          "udt": "text",
+          "nullable": false
+        },
+        {
+          "name": "embedding",
+          "type": "USER-DEFINED",
+          "udt": "vector",
+          "nullable": true
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "udt": "timestamptz",
+          "nullable": true
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "udt": "timestamptz",
+          "nullable": true
+        }
+      ],
+      "indexes": [
+        {
+          "name": "store_vectors_embedding_idx",
+          "definition": "CREATE INDEX store_vectors_embedding_idx ON public.store_vectors USING hnsw (embedding vector_cosine_ops)"
+        },
+        {
+          "name": "store_vectors_pkey",
+          "definition": "CREATE UNIQUE INDEX store_vectors_pkey ON public.store_vectors USING btree (prefix, key, field_name)"
+        }
+      ]
+    },
+    {
+      "name": "vector_migrations",
+      "rows": 3,
+      "columns": [
+        {
+          "name": "v",
+          "type": "integer",
+          "udt": "int4",
+          "nullable": false
+        }
+      ],
+      "indexes": [
+        {
+          "name": "vector_migrations_pkey",
+          "definition": "CREATE UNIQUE INDEX vector_migrations_pkey ON public.vector_migrations USING btree (v)"
+        }
+      ]
+    }
+  ],
+  "generated_at": "2026-12-29T09:11:04.248337+08:00"
+}

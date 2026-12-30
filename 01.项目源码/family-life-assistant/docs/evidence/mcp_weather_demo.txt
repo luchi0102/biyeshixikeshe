@@ -1,0 +1,9 @@
+MCPAdapter.list_tools() → await → create_agent → await agent.ainvoke
+tools: ['get_weather']
+question: 明天石家庄天气怎么样？要不要带伞？
+answer:
+石家庄 · 12月30日（星期三）天气
+- 天气：阴，-4.7℃～4.4℃；降水概率 0%；微风（约 2 级）
+- 带伞建议：不需要带伞（明天阴，气温 -4.7℃～4.4℃，昼夜温差较大，早晚注意添衣。）
+- 晾晒建议：适合晒被子。
+- 数据来源：Open-Meteo 实时预报

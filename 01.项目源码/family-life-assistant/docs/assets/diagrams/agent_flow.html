@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>拾光家 · 智能体工作流程</title>
+<link rel="stylesheet" href="theme.css">
+<style>
+  /* ===== entry ======================================================== */
+  .entry-row { display: flex; align-items: stretch; margin-top: 2px; }
+  .entry-card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    box-shadow: var(--shadow-card);
+    padding: 11px 13px 11px;
+    display: flex; flex-direction: column;
+    position: relative;
+  }
+  .entry-card.c1 { width: 318px; flex-shrink: 0; }
+  .entry-card.c2 { width: 352px; flex-shrink: 0; }
+  .entry-card.c3 { flex: 1; min-width: 0; background: linear-gradient(180deg, #FDFAF4 0%, #FBF6EC 100%); }
+  .e-top { display: flex; align-items: center; gap: 6px; margin-bottom: 4px; }
+  .e-no {
+    display: inline-flex; align-items: center; justify-content: center;
+    height: 17px; padding: 0 5px; border-radius: 5px;
+    background: var(--forest); color: var(--cream);
+    font-family: var(--mono); font-size: 8.5px; font-weight: 700; letter-spacing: .04em;
+  }
+  .e-k { font-family: var(--mono); font-size: 8px; font-weight: 700; letter-spacing: .13em; color: var(--muted); }
+  .e-tag {
+    margin-left: auto; font-family: var(--mono); font-size: 8.5px; font-weight: 600;
+    padding: 1px 6px; border-radius: 5px; white-space: nowrap;
+  }
+  .e-tag.terra { background: var(--terra-soft); color: var(--terra-deep); border: 1px solid rgba(216,111,69,.25); }
+  .e-tag.sage { background: var(--sage-tint); color: var(--forest); border: 1px solid rgba(33,60,51,.12); }
+  .e-tag.gold { background: var(--gold-soft); color: #855A20; border: 1px solid rgba(168,117,42,.26); }
+  .e-title { font-family: var(--serif); font-size: 16.5px; font-weight: 700; color: var(--ink); letter-spacing: .01em; line-height: 1.25; }
+  .e-code {
+    margin-top: 5px; display: inline-block;
+    font-family: var(--mono); font-size: 9.4px; line-height: 1.6; color: var(--forest);
+    background: var(--sage-tint); border: 1px solid rgba(33,60,51,.10);
+    border-radius: 6px; padding: 1px 6px; white-space: nowrap;
+    align-self: flex-start;
+  }
+  .e-chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
+  .e-chips .chip { font-size: 9.4px; padding: 1px 5px; }
+  .e-body { font-size: 10.3px; line-height: 1.58; color: var(--muted); margin-top: 5px; }
+  .e-body b { color: var(--forest); font-weight: 600; }
+  .e-hl {
+    margin-top: auto; padding-top: 6px;
+    display: flex; align-items: center; gap: 5px;
+    font-size: 9.7px; font-weight: 600; color: var(--forest); letter-spacing: .01em;
+    white-space: nowrap;
+  }
+  .e-hl::before { content: ""; width: 5px; height: 5px; border-radius: 2px; background: var(--terra); flex-shrink: 0; }
+  .entry-row > .flow-arrow { width: 26px; align-self: center; }
+
+  /* handoff strip */
+  .handoff {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    height: 26px; margin-top: 5px;
+    font-size: 9.8px; color: var(--muted); letter-spacing: .02em;
+  }
+  .handoff .ho-line { height: 1px; width: 120px; background: linear-gradient(90deg, transparent, var(--line)); }
+  .handoff .ho-line.r { background: linear-gradient(90deg, var(--line), transparent); }
+  .handoff .ho-ar { color: var(--terra); font-family: var(--mono); font-weight: 700; font-size: 12px; }
+  .handoff b { color: var(--forest); font-weight: 600; }
+  .handoff .m { font-family: var(--mono); font-size: 9.2px; color: var(--forest); }
+
+  /* ===== middle grid ================================================== */
+  .mid-cols { display: flex; gap: 24px; align-items: stretch; }
+  .mid-left { width: 654px; flex-shrink: 0; display: flex; flex-direction: column; gap: 11px; }
+  .out-col { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 24px; }
+  .mid-heads { display: flex; gap: 24px; align-items: center; margin-bottom: 9px; }
+  .mid-heads .left-h { width: 654px; flex-shrink: 0; }
+  .mid-heads .right-h { flex: 1; min-width: 0; }
+  .mid-heads .sec-head { margin-bottom: 0; }
+  .mid-heads .sec-title { font-size: 16px; }
+
+  /* agent dark panel */
+  .agent-panel {
+    background: linear-gradient(155deg, #29483D 0%, #1E382F 55%, #1A3029 100%);
+    color: var(--cream);
+    border: 1px solid #162A24;
+    border-radius: 20px;
+    padding: 15px 19px 15px;
+    box-shadow: var(--shadow-float);
+    position: relative;
+    overflow: hidden;
+  }
+  .agent-panel::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background:
+      radial-gradient(300px 180px at 96% 0%, rgba(231,177,95,.22), transparent 70%),
+      radial-gradient(260px 180px at 0% 100%, rgba(221,232,220,.10), transparent 70%);
+  }
+  .agent-panel > * { position: relative; }
+  .ag-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .ag-kicker { display: flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 8.6px; font-weight: 700; letter-spacing: .15em; color: var(--gold); }
+  .ag-kicker .ag-lang { font-weight: 500; letter-spacing: .08em; color: rgba(247,242,232,.55); }
+  .ag-badges { display: flex; align-items: center; gap: 5px; }
+  .ag-badges .pill.gold { background: rgba(231,177,95,.16); border-color: rgba(231,177,95,.5); color: #F3D69E; }
+  .ag-badges .pill.dark { background: rgba(255,252,246,.06); border-color: rgba(255,252,246,.18); color: rgba(247,242,232,.86); }
+  .ag-title-row { display: flex; align-items: baseline; gap: 10px; margin-top: 5px; }
+  .ag-name { font-family: var(--serif); font-size: 23px; font-weight: 700; color: #FFFCF6; letter-spacing: .01em; line-height: 1.2; }
+  .ag-sub { font-size: 10.5px; color: rgba(247,242,232,.6); letter-spacing: .02em; }
+
+  .loop { display: flex; align-items: center; gap: 11px; margin-top: 10px; }
+  .node {
+    width: 224px; flex-shrink: 0;
+    background: rgba(255,252,246,.065);
+    border: 1px solid rgba(255,252,246,.17);
+    border-radius: 12px;
+    padding: 9px 11px 9px;
+  }
+  .node .nd-k { font-family: var(--mono); font-size: 7.8px; font-weight: 700; letter-spacing: .15em; color: var(--gold); }
+  .node .nd-t { font-family: var(--serif); font-size: 17px; font-weight: 700; color: #FFFCF6; margin-top: 2px; line-height: 1.25; }
+  .node .nd-d { font-size: 10px; line-height: 1.55; color: rgba(247,242,232,.72); margin-top: 3px; }
+  .node .nd-f { margin-top: 6px; }
+  .node .chip.dark { font-size: 8.8px; padding: 1px 5px; background: rgba(231,177,95,.12); border-color: rgba(231,177,95,.28); color: #F1D9A8; }
+  .node.tools .chip.dark { background: rgba(221,232,220,.12); border-color: rgba(221,232,220,.26); color: #E3EEDF; }
+
+  .loop-mid { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 3px; }
+  .lm-line { display: flex; flex-direction: column; align-items: center; gap: 1px; }
+  .lm-line .lm-lab { font-family: var(--mono); font-size: 8.4px; font-weight: 600; letter-spacing: .02em; color: #F0D9AC; white-space: nowrap; }
+  .lm-line.rev .lm-lab { color: rgba(247,242,232,.78); }
+  .lm-line svg { display: block; }
+  .lm-badge {
+    display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
+    height: 32px; padding: 0 12px; border-radius: 999px;
+    border: 1px solid rgba(231,177,95,.4);
+    background: rgba(231,177,95,.12);
+    line-height: 1.1;
+    margin: 1px 0;
+  }
+  .lm-badge span { font-family: var(--serif); font-size: 11.5px; font-weight: 700; color: #F6E4BF; letter-spacing: .06em; }
+  .lm-badge small { font-family: var(--mono); font-size: 7.4px; letter-spacing: .04em; color: #EFD8AB; margin-top: 1px; }
+
+  .loop-exit {
+    margin-top: 9px;
+    display: flex; align-items: center; gap: 7px;
+    background: rgba(255,252,246,.055);
+    border: 1px dashed rgba(255,252,246,.22);
+    border-radius: 9px;
+    padding: 5px 10px;
+    font-size: 9.8px; color: rgba(247,242,232,.84); line-height: 1.45;
+    white-space: nowrap;
+  }
+  .loop-exit .ex-ar { color: var(--gold); font-weight: 700; }
+  .loop-exit .m { font-family: var(--mono); font-size: 9.2px; color: #F4E3C5; }
+  .loop-exit .ex-right { margin-left: auto; font-family: var(--mono); font-size: 8.6px; color: rgba(247,242,232,.55); letter-spacing: .02em; }
+
+  .trace {
+    margin-top: 7px;
+    display: flex; align-items: center; gap: 10px;
+    background: rgba(231,177,95,.10);
+    border: 1px solid rgba(231,177,95,.28);
+    border-left: 2px solid var(--gold);
+    border-radius: 9px;
+    padding: 6px 10px 6px 9px;
+  }
+  .trace-l { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+  .trace-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 3px rgba(231,177,95,.16); }
+  .trace-name { font-family: var(--mono); font-size: 9.6px; font-weight: 700; color: #F4DCAF; letter-spacing: .01em; }
+  .trace-k { font-family: var(--mono); font-size: 7.4px; font-weight: 700; letter-spacing: .14em; color: rgba(231,177,95,.75); border: 1px solid rgba(231,177,95,.35); border-radius: 4px; padding: 0 3px; }
+  .trace-r { font-size: 9.6px; color: rgba(247,242,232,.78); line-height: 1.45; margin-left: auto; text-align: right; }
+  .trace-r b { color: #F4DCAF; font-weight: 600; }
+
+  /* tool belt */
+  .toolbelt {
+    background: var(--paper); border: 1px solid var(--line); border-radius: 16px;
+    box-shadow: var(--shadow-card);
+    padding: 9px 12px 10px;
+  }
+  .tb-head { display: flex; align-items: baseline; gap: 7px; margin-bottom: 6px; }
+  .tb-k { font-family: var(--mono); font-size: 8.2px; font-weight: 700; letter-spacing: .14em; color: var(--terra-deep); }
+  .tb-t { font-family: var(--serif); font-size: 14.5px; font-weight: 700; color: var(--ink); letter-spacing: .01em; }
+  .tb-n { margin-left: auto; font-size: 9.2px; color: var(--muted); }
+  .tb-row { display: flex; flex-wrap: wrap; align-items: stretch; gap: 5px 6px; }
+  .tb-row + .tb-row { margin-top: 5px; }
+  .tg {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: linear-gradient(180deg, #F8FAF5 0%, #F2F7F0 100%);
+    border: 1px solid rgba(33,60,51,.11);
+    border-radius: 8px; padding: 3px 7px;
+    white-space: nowrap;
+  }
+  .tg .tg-lab { font-size: 8.8px; font-weight: 600; color: var(--muted); letter-spacing: .03em; }
+  .tg .tg-tool { font-family: var(--mono); font-size: 9.3px; font-weight: 500; color: var(--forest); line-height: 1.55; }
+  .tg .tg-tool + .tg-tool::before { content: "·"; color: var(--muted-2); margin-right: 5px; }
+  .tg.gold { background: linear-gradient(180deg, #FCF7EB 0%, #FAF2E1 100%); border-color: rgba(168,117,42,.24); }
+  .tg.terra { background: linear-gradient(180deg, #FDF5EE 0%, #FBF0E7 100%); border-color: rgba(216,111,69,.24); }
+  .tb-note { margin-left: auto; align-self: center; font-size: 9px; color: var(--muted); display: inline-flex; align-items: center; gap: 5px; }
+  .tb-note::before { content: ""; width: 14px; height: 1px; background: var(--line-strong); }
+
+  /* output cards */
+  .out-card {
+    flex: 1;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    box-shadow: var(--shadow-card);
+    padding: 11px 13px 10px;
+    display: flex; flex-direction: column;
+  }
+  .out-card.ans-card { background: linear-gradient(180deg, #FFFCF6 0%, #FBF7EE 100%); }
+  .out-card.save-card { background: linear-gradient(180deg, #F8FBF6 0%, #F1F7EF 100%); border-color: rgba(33,60,51,.17); }
+  .oc-head { display: flex; align-items: center; gap: 5px; margin-bottom: 3px; }
+  .oc-no {
+    display: inline-flex; align-items: center; justify-content: center;
+    height: 16px; padding: 0 5px; border-radius: 5px;
+    font-family: var(--mono); font-size: 8.4px; font-weight: 700; letter-spacing: .04em;
+    background: var(--forest); color: var(--cream);
+  }
+  .out-card.save-card .oc-no { background: var(--terra); }
+  .oc-k { font-family: var(--mono); font-size: 7.7px; font-weight: 700; letter-spacing: .13em; color: var(--muted); }
+  .oc-tag { margin-left: auto; font-size: 8.8px; color: var(--terra-deep); font-weight: 600; letter-spacing: .02em; }
+  .oc-title { font-family: var(--serif); font-size: 16px; font-weight: 700; color: var(--ink); line-height: 1.25; letter-spacing: .01em; }
+  .oc-quote { font-family: var(--serif); font-size: 11.8px; line-height: 1.55; color: var(--forest); margin-top: 5px; }
+  .oc-quote .cite { font-family: var(--mono); font-size: 8.4px; color: var(--terra-deep); background: var(--terra-soft); border-radius: 4px; padding: 0 3px; }
+  .trace-rows { margin-top: 6px; display: flex; flex-direction: column; gap: 3px; }
+  .tr { display: flex; align-items: baseline; gap: 7px; font-size: 9.3px; line-height: 1.45; color: var(--muted); }
+  .tr-k { flex-shrink: 0; width: 80px; font-family: var(--mono); font-size: 8.8px; font-weight: 600; color: var(--forest); }
+  .tr-v { min-width: 0; }
+  .oc-body { font-size: 10px; line-height: 1.6; color: var(--muted); margin-top: 5px; }
+  .oc-body .m { font-family: var(--mono); font-size: 9px; color: var(--forest); font-weight: 500; }
+  .oc-foot { margin-top: auto; padding-top: 6px; display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+  .oc-foot .chip { font-size: 8.6px; padding: 1px 5px; }
+  .oc-note { font-size: 8.9px; color: var(--muted); }
+
+  /* ===== memory band ================================================== */
+  .mem-sec { margin-top: 13px; }
+  .mem-band { display: grid; grid-template-columns: 1fr 76px 1fr; gap: 0; align-items: stretch; }
+  .mem-card {
+    border-radius: 14px;
+    padding: 9px 12px 9px;
+    border: 1px solid var(--line);
+    position: relative;
+  }
+  .mem-card.short { background: linear-gradient(180deg, #F5F9F3 0%, #EDF5EB 100%); border-color: rgba(33,60,51,.17); }
+  .mem-card.long { background: linear-gradient(180deg, #FDF9EF 0%, #FAF2E0 100%); border-color: rgba(168,117,42,.28); }
+  .mc-top { display: flex; align-items: center; gap: 6px; }
+  .mc-no {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 16px; height: 16px; border-radius: 50%;
+    background: var(--forest); color: var(--cream);
+    font-family: var(--mono); font-size: 8.5px; font-weight: 700;
+  }
+  .mem-card.long .mc-no { background: var(--gold); color: var(--forest-deep); }
+  .mc-k { font-family: var(--mono); font-size: 7.8px; font-weight: 700; letter-spacing: .13em; color: var(--muted); }
+  .mc-scope {
+    margin-left: auto; font-family: var(--mono); font-size: 8.8px; font-weight: 600;
+    border-radius: 5px; padding: 1px 6px; white-space: nowrap;
+  }
+  .mem-card.short .mc-scope { background: var(--paper); color: var(--forest); border: 1px solid rgba(33,60,51,.14); }
+  .mem-card.long .mc-scope { background: var(--paper); color: #855A20; border: 1px solid rgba(168,117,42,.25); }
+  .mc-main { display: flex; align-items: baseline; gap: 8px; margin-top: 4px; flex-wrap: wrap; }
+  .mc-t { font-family: var(--serif); font-size: 15px; font-weight: 700; color: var(--ink); letter-spacing: .01em; }
+  .mc-s { font-size: 9.7px; color: var(--muted); }
+  .mc-d { font-size: 9.7px; line-height: 1.55; color: var(--muted); margin-top: 3px; }
+  .mc-d .m { font-family: var(--mono); font-size: 8.9px; color: var(--forest); font-weight: 500; }
+  .mem-mid { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; }
+  .mem-mid svg { display: block; }
+  .mm-t { font-family: var(--serif); font-size: 13.5px; font-weight: 700; color: var(--ink); letter-spacing: .08em; line-height: 1.3; }
+  .mm-s { font-size: 8px; color: var(--muted); letter-spacing: .08em; }
+
+  .mem-complement {
+    margin-top: 7px;
+    display: flex; align-items: center; gap: 8px;
+    background: var(--paper-warm);
+    border: 1px solid var(--line-soft);
+    border-radius: 10px;
+    padding: 6px 11px;
+    font-size: 9.9px; line-height: 1.5; color: var(--muted);
+  }
+  .mc-tag {
+    flex-shrink: 0; font-family: var(--mono); font-size: 8.4px; font-weight: 700; letter-spacing: .05em;
+    color: var(--terra-deep); background: var(--terra-soft); border: 1px solid rgba(216,111,69,.25);
+    border-radius: 5px; padding: 1px 6px; white-space: nowrap;
+  }
+  .mem-complement b { color: var(--forest); font-weight: 600; }
+  .mem-complement .m { font-family: var(--mono); font-size: 9px; color: var(--forest); }
+</style>
+</head>
+<body>
+<div class="canvas" id="agent-canvas">
+
+  <header class="masthead">
+    <div class="mast-main">
+      <div class="eyebrow">
+        <span class="no">FIG. 03</span><span class="rule"></span>
+        <span>Agent Workflow</span><span class="cn">智能体工作流程 · ReAct</span>
+      </div>
+      <h1>智能体工作流程：<span class="accent">ReAct</span> 循环</h1>
+      <p class="lede" style="max-width:830px">一条提问带着 member_id 与 thread_id 进来：加载历史、注入画像与工具，进入 create_agent 的「模型 ⇄ 工具」循环。</p>
+    </div>
+    <div class="mast-side">
+      <div class="brand">
+        <svg width="42" height="42" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+          <path d="M5.5 22.5 22 8l16.5 14.5" stroke="#213C33" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M10.3 20.6v13.2a2 2 0 0 0 2 2h19.4a2 2 0 0 0 2-2V20.6" stroke="#213C33" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="30.6" cy="13.4" r="3.9" fill="#D86F45"/>
+          <rect x="19.4" y="24.2" width="5.4" height="7" rx="1.2" fill="#E7B15F" stroke="#213C33" stroke-width="1.6"/>
+        </svg>
+        <div>
+          <span class="brand-cn">拾光家</span>
+          <span class="brand-en">SHIGUANG HOME</span>
+        </div>
+      </div>
+      <div class="plate-meta"><span>系统设计图版</span><span class="sep"></span><b>03 / 05</b></div>
+    </div>
+  </header>
+
+  <!-- ===== A · entry ===== -->
+  <section style="margin-top:14px;">
+    <div class="sec-head">
+      <span class="sec-tag terra">A</span>
+      <span class="sec-title">请求入口与会话准备</span><span class="sec-en">Entry · 一次 POST /api/chat 的起点</span>
+      <span class="sec-rule"></span>
+      <span class="sec-note">先分清：谁在问（member_id）· 在哪段会话里问（thread_id）</span>
+    </div>
+    <div class="entry-row">
+      <div class="entry-card c1" id="entry-user">
+        <div class="e-top"><span class="e-no">01</span><span class="e-k">USER QUESTION</span><span class="e-tag terra">POST /api/chat</span></div>
+        <div class="e-title">用户提问</div>
+        <div class="e-code">{ message · member_id · thread_id }</div>
+        <div class="e-body">thread_id 决定短期会话，默认 = member_id，也可新建如 dad-m4x2k9；member_id 决定长期画像归属。</div>
+      </div>
+      <span class="flow-arrow"><svg width="24" height="10" viewBox="0 0 24 10" fill="none"><path d="M0 5h20M16 1l4 4-4 4" stroke="#D86F45" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <div class="entry-card c2" id="entry-history">
+        <div class="e-top"><span class="e-no">02</span><span class="e-k">LOAD HISTORY</span><span class="e-tag sage">短记忆</span></div>
+        <div class="e-title">加载 checkpointer 历史</div>
+        <div class="e-chips"><span class="chip">PostgresSaver</span><span class="chip">InMemorySaver</span></div>
+        <div class="e-body">按 thread_id 读取历史消息，并自动带入本轮上下文；同一 thread 的连续追问、指代消解都靠它。</div>
+        <div class="e-hl">thread_id 隔离 · PostgresSaver 重启仍记得</div>
+      </div>
+      <span class="flow-arrow"><svg width="24" height="10" viewBox="0 0 24 10" fill="none"><path d="M0 5h20M16 1l4 4-4 4" stroke="#D86F45" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <div class="entry-card c3" id="entry-context">
+        <div class="e-top"><span class="e-no">03</span><span class="e-k">INJECT CONTEXT</span><span class="e-tag gold">长记忆</span></div>
+        <div class="e-title">注入成员画像与工具列表</div>
+        <div class="e-code">namespace = ("family_profiles", member_id)</div>
+        <div class="e-body">长期画像按 member_id 注入，独立于 thread；9 个工具的 schema 随请求一并注入系统提示。</div>
+        <div class="e-hl">跨新会话仍可召回 · 不存整段对话</div>
+      </div>
+    </div>
+    <div class="handoff">
+      <span class="ho-line"></span>
+      <span class="ho-ar">↓</span>
+      <span>带齐 <b>checkpointer 历史</b> + <b>成员画像</b> + <b>工具列表</b>，进入 <span class="m">create_agent</span></span>
+      <span class="ho-ar">↓</span>
+      <span class="ho-line r"></span>
+    </div>
+  </section>
+
+  <!-- ===== B + C ===== -->
+  <div class="mid-heads">
+    <div class="left-h">
+      <div class="sec-head">
+        <span class="sec-tag gold">B</span>
+        <span class="sec-title">create_agent · ReAct 循环</span><span class="sec-en">Agent Core</span>
+        <span class="sec-rule"></span>
+        <span class="sec-note">模型 ⇄ 工具，直到不再需要工具</span>
+      </div>
+    </div>
+    <div class="right-h">
+      <div class="sec-head">
+        <span class="sec-tag">C</span>
+        <span class="sec-title">输出与回写</span><span class="sec-en">Output</span>
+        <span class="sec-rule"></span>
+        <span class="sec-note">回答 · 写回 · 展示</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="mid-cols">
+    <!-- left: loop panel + tool belt -->
+    <div class="mid-left">
+      <div class="agent-panel" id="agent-panel">
+        <div class="ag-top">
+          <div class="ag-kicker"><span>B · AGENT CORE</span><span class="ag-lang">LangChain 1.x · create_agent</span></div>
+          <div class="ag-badges">
+            <span class="pill gold"><span class="dot"></span>最多 N 轮</span>
+            <span class="pill dark">模型节点 ⇄ 工具节点</span>
+          </div>
+        </div>
+        <div class="ag-title-row">
+          <span class="ag-name">create_agent</span>
+          <span class="ag-sub">加载历史与画像后进入 · N = recursion_limit（默认 14）</span>
+        </div>
+
+        <div class="loop">
+          <div class="node model">
+            <div class="nd-k">MODEL NODE</div>
+            <div class="nd-t">模型节点</div>
+            <div class="nd-d">读历史、画像与工具结果，决定直接回答，还是发起 tool_calls。</div>
+            <div class="nd-f"><span class="chip dark">LLM · DeepSeek / Qwen</span></div>
+          </div>
+          <div class="loop-mid">
+            <div class="lm-line">
+              <span class="lm-lab">有 tool_calls → 调工具</span>
+              <svg width="108" height="12" viewBox="0 0 108 12" fill="none"><path d="M2 6h98M96 2l8 4-8 4" stroke="#E7B15F" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="lm-badge"><span>ReAct 循环</span></div>
+            <div class="lm-line rev">
+              <svg width="108" height="12" viewBox="0 0 108 12" fill="none"><path d="M106 6H8M12 2 4 6l8 4" stroke="#DDE8DC" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span class="lm-lab">ToolMessage ← 观察回填</span>
+            </div>
+          </div>
+          <div class="node tools">
+            <div class="nd-k">TOOL NODE</div>
+            <div class="nd-t">工具节点</div>
+            <div class="nd-d">按 tool_calls 的参数执行工具，把结果封成 ToolMessage 交回模型。</div>
+            <div class="nd-f"><span class="chip dark">9 个工具 · 按需调度</span></div>
+          </div>
+        </div>
+
+        <div class="loop-exit">
+          <span class="ex-ar">↳</span>
+          <span>模型不再发起 <span class="m">tool_calls</span> → 退出循环，输出最终回答</span>
+          <span class="ex-right">answer · tool_calls · sources</span>
+        </div>
+
+        <div class="trace">
+          <div class="trace-l">
+            <span class="trace-dot"></span>
+            <span class="trace-name">ConsoleCallbackHandler</span>
+            <span class="trace-k">TRACE</span>
+          </div>
+          <div class="trace-r"><b>全链路日志追踪</b>：模型输入输出 · 工具入参/结果 · 检索步骤 · 轮次与耗时</div>
+        </div>
+      </div>
+
+      <div class="toolbelt">
+        <div class="tb-head">
+          <span class="tb-k">TOOL BELT</span>
+          <span class="tb-t">工具示例 · 9 个家庭事务工具</span>
+          <span class="tb-n">模型按需选择，不全部调用 · 每次调用写入 tool_calls 轨迹</span>
+        </div>
+        <div class="tb-row">
+          <span class="tg"><span class="tg-lab">日期</span><span class="tg-tool">get_today</span></span>
+          <span class="tg"><span class="tg-lab">天气</span><span class="tg-tool">get_weather</span></span>
+          <span class="tg"><span class="tg-lab">账单</span><span class="tg-tool">get_upcoming_bills</span></span>
+          <span class="tg"><span class="tg-lab">联系人</span><span class="tg-tool">get_family_member</span></span>
+          <span class="tb-note">只调需要的</span>
+        </div>
+        <div class="tb-row">
+          <span class="tg gold"><span class="tg-lab">邮件</span><span class="tg-tool">send_reminder_email</span><span class="tg-tool">get_member_email</span></span>
+          <span class="tg gold"><span class="tg-lab">RAG</span><span class="tg-tool">search_family_handbook</span></span>
+          <span class="tg terra"><span class="tg-lab">长期记忆</span><span class="tg-tool">manage_memory</span><span class="tg-tool">search_memory</span></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- right: output column -->
+    <div class="out-col">
+      <div class="out-card ans-card" id="out-answer">
+        <div class="oc-head"><span class="oc-no">04</span><span class="oc-k">FINAL ANSWER</span><span class="oc-tag">↳ 退出循环后</span></div>
+        <div class="oc-title">最终回答 + 轨迹</div>
+        <div class="oc-quote">“明天石家庄多云转小雨，建议带伞。”<span class="cite">[片段1]</span></div>
+        <div class="trace-rows">
+          <div class="tr"><span class="tr-k">answer</span><span class="tr-v">面向用户的回答正文</span></div>
+          <div class="tr"><span class="tr-k">tool_calls[]</span><span class="tr-v">name · arguments · result · status · duration_ms</span></div>
+          <div class="tr"><span class="tr-k">sources[]</span><span class="tr-v">仅 RAG 调用时返回 · 与 rerank 同源</span></div>
+        </div>
+      </div>
+
+      <div class="out-card save-card" id="out-save">
+        <div class="oc-head"><span class="oc-no">05</span><span class="oc-k">PERSIST</span></div>
+        <div class="oc-title">写回 PostgresSaver</div>
+        <div class="oc-body">把本轮消息、工具轨迹与状态写入 <span class="m">checkpoints</span> / <span class="m">checkpoint_blobs</span> / <span class="m">checkpoint_writes</span>，以 thread_id 归档。</div>
+        <div class="oc-foot"><span class="chip">thread_id + checkpoint_id</span><span class="oc-note">下一轮同 thread 自动带入</span></div>
+      </div>
+
+      <div class="out-card" id="out-ui">
+        <div class="oc-head"><span class="oc-no">06</span><span class="oc-k">PRESENT</span></div>
+        <div class="oc-title">前端展示</div>
+        <div class="oc-body">智能助手页呈现回答正文 · 工具执行轨迹 · 引用来源；历史会话经 <span class="m">GET /api/chat/history</span> 恢复。</div>
+        <div class="oc-foot"><span class="chip">tool_calls 按执行顺序</span><span class="chip">mode · latency_ms</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== D · memory boundary ===== -->
+  <section class="mem-sec">
+    <div class="sec-head">
+      <span class="sec-tag gold">D</span>
+      <span class="sec-title">记忆边界</span><span class="sec-en">Scopes · 短记忆跟 thread 走，长记忆跟成员走</span>
+      <span class="sec-rule"></span>
+      <span class="sec-note">两套隔离键，各管一段；互补而非替代</span>
+    </div>
+    <div class="mem-band">
+      <div class="mem-card short">
+        <div class="mc-top"><span class="mc-no">1</span><span class="mc-k">SHORT-TERM · THREAD SESSION</span><span class="mc-scope">thread_id 隔离</span></div>
+        <div class="mc-main"><span class="mc-t">短记忆 · 完整对话</span><span class="mc-s">PostgresSaver 重启仍记得 / InMemorySaver 进程内</span></div>
+        <div class="mc-d">存消息历史与工具轨迹 · 落库 <span class="m">checkpoints</span> / <span class="m">checkpoint_blobs</span> / <span class="m">checkpoint_writes</span></div>
+      </div>
+      <div class="mem-mid">
+        <svg width="58" height="16" viewBox="0 0 58 16" fill="none"><path d="M4 5h49M9 1 4 5l5 4M53 11H4M48 7l5 4-5 4" stroke="#D86F45" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="mm-t">互补</span>
+        <span class="mm-s">不是二选一</span>
+      </div>
+      <div class="mem-card long">
+        <div class="mc-top"><span class="mc-no">2</span><span class="mc-k">LONG-TERM · MEMBER PROFILE</span><span class="mc-scope">独立于 thread</span></div>
+        <div class="mc-main"><span class="mc-t">长记忆 · 成员画像</span><span class="mc-s">跨新会话仍可召回 · 不存整段对话</span></div>
+        <div class="mc-d"><span class="m">namespace = ("family_profiles", member_id)</span> · <span class="m">PostgresStore</span> + langmem · <span class="m">store</span> / <span class="m">store_vectors</span><br>只存稳定偏好 / 过敏 / 作息等稳定事实，不存整段对话</div>
+      </div>
+    </div>
+    <div class="mem-complement">
+      <span class="mc-tag">D · 边界</span>
+      <span>短记忆管「上一轮聊了什么」，按 <span class="m">thread_id</span> 隔离；长记忆管「这个人的稳定事实」，按 <span class="m">member_id</span> 隔离。长期画像跨新会话可召回，但<b>不替代完整对话</b>；新 thread 关闭短期历史后，仍可查画像。</span>
+    </div>
+  </section>
+
+  <footer class="colophon">
+    <div class="col-left"><span class="mark"></span><span>拾光家 · 基于 LangChain 与 RAG 的家庭生活小助手</span></div>
+    <div class="col-mid">把琐碎交给助手，把时间留给家人。</div>
+    <div class="col-right">AGENT WORKFLOW · 03 / 05</div>
+  </footer>
+</div>
+
+<script src="wires.js"></script>
+<script>
+  createWiring([
+    { from: '#agent-panel', to: '#out-answer', fromSide: 'right', toSide: 'left', fromT: 0.30, toT: 0.5, color: 'terra', width: 1.8 },
+    { from: '#out-answer', to: '#out-save', fromSide: 'bottom', toSide: 'top', color: 'terra', width: 1.8 },
+    { from: '#out-save', to: '#out-ui', fromSide: 'bottom', toSide: 'top', color: 'terra', width: 1.8 }
+  ]);
+</script>
+</body>
+</html>

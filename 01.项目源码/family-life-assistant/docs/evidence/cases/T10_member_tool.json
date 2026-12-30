@@ -1,0 +1,22 @@
+{
+  "thread_id": "evidence-member-3127f4",
+  "member_id": "dad",
+  "answer": "张小雨（孩子）\n- 生日：2017-09-02（9 岁）\n- 职业/身份：裕华区实验小学三年级（2）班\n- 电话：无（联系家长）\n- 邮箱：zhang.xiaoyu@example.com\n- 家庭备注：最爱番茄牛腩，周三有钢琴课",
+  "tool_calls": [
+    {
+      "name": "get_family_member",
+      "label": "家庭成员",
+      "arguments": {
+        "member": "小雨"
+      },
+      "result": "张小雨（孩子）\n- 生日：2017-09-02（9 岁）\n- 职业/身份：裕华区实验小学三年级（2）班\n- 电话：无（联系家长）\n- 邮箱：zhang.xiaoyu@example.com\n- 家庭备注：最爱番茄牛腩，周三有钢琴课",
+      "status": "success",
+      "duration_ms": 0
+    }
+  ],
+  "sources": [],
+  "latency_ms": 12,
+  "mode": "scripted",
+  "model": "scripted-family-assistant",
+  "injection_suspected": false
+}

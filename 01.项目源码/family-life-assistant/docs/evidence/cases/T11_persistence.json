@@ -1,0 +1,64 @@
+{
+  "before_restart": {
+    "thread_id": "dad-persist-demo",
+    "member_id": "dad",
+    "answer": "好的，我记在这次对话里了：记一下，我今天下午四点要去接小雨。这只是临时安排，不会写进你的长期画像；需要我稍后提醒时再告诉我。",
+    "tool_calls": [],
+    "sources": [],
+    "latency_ms": 13,
+    "mode": "scripted",
+    "model": "scripted-family-assistant",
+    "injection_suspected": false
+  },
+  "after_restart": {
+    "history": {
+      "thread_id": "dad-persist-demo",
+      "member_id": "dad",
+      "messages": [
+        {
+          "id": "lc_800c36d3-819a-4d82-b391-400a7f5a05bc",
+          "role": "user",
+          "content": "记一下，我今天下午四点要去接小雨。",
+          "created_at": null
+        },
+        {
+          "id": "lc_run--01a2bf58-fe42-71a0-a351-785217f63a8d-0",
+          "role": "assistant",
+          "content": "好的，我记在这次对话里了：记一下，我今天下午四点要去接小雨。这只是临时安排，不会写进你的长期画像；需要我稍后提醒时再告诉我。",
+          "created_at": null,
+          "tool_calls": [],
+          "sources": [],
+          "latency_ms": null,
+          "mode": "scripted"
+        },
+        {
+          "id": "lc_4e3bc2fa-ae2f-43d8-a565-ee38dca0d2f6",
+          "role": "user",
+          "content": "我几点要去接小雨？",
+          "created_at": null
+        },
+        {
+          "id": "lc_run--01a2bf59-5bd6-7281-a723-384a4acf4b39-0",
+          "role": "assistant",
+          "content": "你刚才说的是：“记一下，我今天下午四点要去接小雨。”。按这个安排，时间是下午四点。需要我到时候再提醒你吗？",
+          "created_at": null,
+          "tool_calls": [],
+          "sources": [],
+          "latency_ms": null,
+          "mode": "scripted"
+        }
+      ]
+    },
+    "followup": {
+      "thread_id": "dad-persist-demo",
+      "member_id": "dad",
+      "answer": "你刚才说的是：“记一下，我今天下午四点要去接小雨。”。按这个安排，时间是下午四点。需要我到时候再提醒你吗？",
+      "tool_calls": [],
+      "sources": [],
+      "latency_ms": 11,
+      "mode": "scripted",
+      "model": "scripted-family-assistant",
+      "injection_suspected": false
+    }
+  }
+}

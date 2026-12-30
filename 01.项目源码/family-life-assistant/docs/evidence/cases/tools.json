@@ -1,0 +1,49 @@
+{
+  "tools": [
+    {
+      "name": "get_today",
+      "label": "日期时间",
+      "description": "获取当前日期、星期与时间，用于计算还有几天缴费。"
+    },
+    {
+      "name": "get_weather",
+      "label": "天气查询",
+      "description": "查询城市天气与带伞/晒被子建议（Open-Meteo，可回退演示数据）。"
+    },
+    {
+      "name": "get_upcoming_bills",
+      "label": "缴费日历",
+      "description": "从规则计算未来待缴账单与家庭日程，返回剩余天数。"
+    },
+    {
+      "name": "get_family_member",
+      "label": "家庭成员",
+      "description": "按称呼查询家庭成员资料与联系电话。"
+    },
+    {
+      "name": "get_member_email",
+      "label": "成员邮箱",
+      "description": "按称呼查询家庭成员邮箱，发邮件前必须先调用。"
+    },
+    {
+      "name": "send_reminder_email",
+      "label": "提醒邮件",
+      "description": "通过 QQ 邮箱 SMTP_SSL 发送提醒邮件；默认演练模式。"
+    },
+    {
+      "name": "search_family_handbook",
+      "label": "资料库检索",
+      "description": "RAG：bge-base-zh-v1.5 粗召回 k=20 → bge-reranker-v2-m3 精排 top_n=5。"
+    },
+    {
+      "name": "manage_memory",
+      "label": "写入长期画像",
+      "description": "langmem 工具：向当前成员 namespace 写入长期画像。"
+    },
+    {
+      "name": "search_memory",
+      "label": "检索长期画像",
+      "description": "langmem 工具：按语义检索当前成员的长期画像。"
+    }
+  ]
+}

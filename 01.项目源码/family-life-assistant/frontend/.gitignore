@@ -1,0 +1,14 @@
+node_modules
+.nuxt
+.output
+.data
+dist
+.env
+.env.*
+!.env.example
+.preview-tools
+.preview/*
+!.preview/*.png
+npm-debug.log*
+yarn-error.log*
+.DS_Store

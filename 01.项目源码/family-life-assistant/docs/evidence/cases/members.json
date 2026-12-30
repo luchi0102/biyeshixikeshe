@@ -1,0 +1,60 @@
+{
+  "family_name": "张先生一家",
+  "members": [
+    {
+      "id": "dad",
+      "role": "爸爸",
+      "name": "张明远",
+      "avatar": "张",
+      "color": "#D86F45",
+      "tagline": "不吃辣，周末爱晨跑",
+      "thread_id": "dad",
+      "email": "zhang.mingyuan@example.com",
+      "profile_count": 3
+    },
+    {
+      "id": "mom",
+      "role": "妈妈",
+      "name": "李婉清",
+      "avatar": "李",
+      "color": "#C97B84",
+      "tagline": "花粉过敏，爱烘焙和绿植",
+      "thread_id": "mom",
+      "email": "li.wanqing@example.com",
+      "profile_count": 2
+    },
+    {
+      "id": "child",
+      "role": "孩子",
+      "name": "张小雨",
+      "avatar": "雨",
+      "color": "#E7B15F",
+      "tagline": "最爱番茄牛腩，周三有钢琴课",
+      "thread_id": "child",
+      "email": "zhang.xiaoyu@example.com",
+      "profile_count": 2
+    },
+    {
+      "id": "grandpa",
+      "role": "爷爷",
+      "name": "张建国",
+      "avatar": "张",
+      "color": "#213C33",
+      "tagline": "高血压十年，规律服药，饮食少盐",
+      "thread_id": "grandpa",
+      "email": "zhang.jianguo@example.com",
+      "profile_count": 2
+    },
+    {
+      "id": "grandma",
+      "role": "奶奶",
+      "name": "王秀兰",
+      "avatar": "王",
+      "color": "#8FA897",
+      "tagline": "控糖八年，对青霉素过敏",
+      "thread_id": "grandma",
+      "email": "wang.xiulan@example.com",
+      "profile_count": 2
+    }
+  ]
+}

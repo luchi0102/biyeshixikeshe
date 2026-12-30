@@ -1,0 +1,262 @@
+{
+  "chunk_count": 80,
+  "section_count": 28,
+  "chapter_count": 12,
+  "source_chars": 17786,
+  "chinese_chars": 10889,
+  "embedding_model": "BAAI/bge-base-zh-v1.5",
+  "reranker_model": "BAAI/bge-reranker-v2-m3",
+  "coarse_k": 20,
+  "top_n": 5,
+  "chunk_size": 300,
+  "chunk_overlap": 100,
+  "vector_dimension": 768,
+  "store": "PostgreSQL + pgvector",
+  "updated_at": "2026-12-29T08:48:53.115026+08:00",
+  "chapters": [
+    {
+      "id": "ch-01",
+      "number": "第一章",
+      "title": "家庭成员与通讯录",
+      "chunk_count": 12,
+      "sections": [
+        {
+          "id": "1.1",
+          "title": "家庭成员一览",
+          "chunk_count": 6
+        },
+        {
+          "id": "1.2",
+          "title": "成员偏好与相处约定",
+          "chunk_count": 2
+        },
+        {
+          "id": "1.3",
+          "title": "亲属联络、纪念日与社区信息",
+          "chunk_count": 4
+        }
+      ]
+    },
+    {
+      "id": "ch-02",
+      "number": "第二章",
+      "title": "常用药品与用药说明",
+      "chunk_count": 13,
+      "sections": [
+        {
+          "id": "2.1",
+          "title": "家庭药箱、就医与医保",
+          "chunk_count": 3
+        },
+        {
+          "id": "2.2",
+          "title": "张爷爷的降压药",
+          "chunk_count": 3
+        },
+        {
+          "id": "2.3",
+          "title": "王奶奶的降糖药与过敏史",
+          "chunk_count": 3
+        },
+        {
+          "id": "2.4",
+          "title": "李婉清的花粉过敏",
+          "chunk_count": 2
+        },
+        {
+          "id": "2.5",
+          "title": "张小雨的退烧药与芒果过敏",
+          "chunk_count": 2
+        }
+      ]
+    },
+    {
+      "id": "ch-03",
+      "number": "第三章",
+      "title": "缴费、账单与家庭预算",
+      "chunk_count": 10,
+      "sections": [
+        {
+          "id": "3.1",
+          "title": "固定缴费日历",
+          "chunk_count": 5
+        },
+        {
+          "id": "3.2",
+          "title": "水电气与物业缴费说明",
+          "chunk_count": 3
+        },
+        {
+          "id": "3.3",
+          "title": "家庭月度预算与记账",
+          "chunk_count": 2
+        }
+      ]
+    },
+    {
+      "id": "ch-04",
+      "number": "第四章",
+      "title": "家电保修与维修",
+      "chunk_count": 10,
+      "sections": [
+        {
+          "id": "4.1",
+          "title": "家电保修档案",
+          "chunk_count": 7
+        },
+        {
+          "id": "4.2",
+          "title": "报修流程与养护日历",
+          "chunk_count": 3
+        }
+      ]
+    },
+    {
+      "id": "ch-05",
+      "number": "第五章",
+      "title": "孩子学校与兴趣班",
+      "chunk_count": 5,
+      "sections": [
+        {
+          "id": "5.1",
+          "title": "学校、班级与接送安排",
+          "chunk_count": 2
+        },
+        {
+          "id": "5.2",
+          "title": "钢琴课、足球社团与假期安排",
+          "chunk_count": 3
+        }
+      ]
+    },
+    {
+      "id": "ch-06",
+      "number": "第六章",
+      "title": "寒假旅行：西双版纳亲子五日游",
+      "chunk_count": 7,
+      "sections": [
+        {
+          "id": "6.1",
+          "title": "行程、交通与住宿",
+          "chunk_count": 3
+        },
+        {
+          "id": "6.2",
+          "title": "预算、预订与行前待办",
+          "chunk_count": 2
+        },
+        {
+          "id": "6.3",
+          "title": "行李、药品与注意事项",
+          "chunk_count": 2
+        }
+      ]
+    },
+    {
+      "id": "ch-07",
+      "number": "第七章",
+      "title": "一周菜单与家常菜谱",
+      "chunk_count": 6,
+      "sections": [
+        {
+          "id": "7.1",
+          "title": "番茄牛腩",
+          "chunk_count": 2
+        },
+        {
+          "id": "7.2",
+          "title": "清蒸鲈鱼、香菇鸡汤与虾仁蒸蛋",
+          "chunk_count": 2
+        },
+        {
+          "id": "7.3",
+          "title": "蒜蓉西兰花、小米南瓜粥与一周菜单",
+          "chunk_count": 2
+        }
+      ]
+    },
+    {
+      "id": "ch-08",
+      "number": "第八章",
+      "title": "家务分工与家庭规则",
+      "chunk_count": 5,
+      "sections": [
+        {
+          "id": "8.1",
+          "title": "做饭、洗碗与日常分工",
+          "chunk_count": 2
+        },
+        {
+          "id": "8.2",
+          "title": "家庭会议、生活服务与出门检查",
+          "chunk_count": 3
+        }
+      ]
+    },
+    {
+      "id": "ch-09",
+      "number": "第九章",
+      "title": "家庭安全与应急",
+      "chunk_count": 4,
+      "sections": [
+        {
+          "id": "9.1",
+          "title": "燃气、火情与用电安全",
+          "chunk_count": 2
+        },
+        {
+          "id": "9.2",
+          "title": "老人跌倒、异物窒息与应急联络",
+          "chunk_count": 2
+        }
+      ]
+    },
+    {
+      "id": "ch-10",
+      "number": "第十章",
+      "title": "家庭网络与智能设备",
+      "chunk_count": 3,
+      "sections": [
+        {
+          "id": "10.1",
+          "title": "家庭网络与智能设备",
+          "chunk_count": 3
+        }
+      ]
+    },
+    {
+      "id": "ch-11",
+      "number": "第十一章",
+      "title": "重要资料与信息安全",
+      "chunk_count": 2,
+      "sections": [
+        {
+          "id": "11.1",
+          "title": "重要资料、密码与备份",
+          "chunk_count": 2
+        }
+      ]
+    },
+    {
+      "id": "ch-12",
+      "number": "第十二章",
+      "title": "家庭活动与年度计划",
+      "chunk_count": 3,
+      "sections": [
+        {
+          "id": "12.1",
+          "title": "固定活动、年度关键词与 2027 年目标",
+          "chunk_count": 3
+        }
+      ]
+    }
+  ],
+  "examples": [
+    "明天石家庄天气怎么样？要不要带伞？",
+    "爷爷的降压药怎么吃？",
+    "这个月还有哪些账单要交？",
+    "寒假旅行去哪里？一共几天？预算多少？",
+    "番茄牛腩怎么做？爸爸能吃吗？",
+    "给妈妈发一封邮件，提醒她周三 17:10 送小雨去博雅琴行上钢琴课。"
+  ]
+}

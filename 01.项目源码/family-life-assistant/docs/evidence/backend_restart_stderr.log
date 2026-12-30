@@ -1,0 +1,26 @@
+09:10:25 | INFO    | app.persistence | checkpointer=PostgresSaver（thread_id 隔离；重启后保留完整对话）
+09:10:25 | INFO    | app.persistence | long-term store=PostgresStore + langmem（namespace=family_profiles）
+INFO:     Started server process [48384]
+INFO:     Waiting for application startup.
+09:10:25 | INFO    | app.api | 拾光家后端启动：mode=scripted model=scripted-family-assistant db=online
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+09:10:34 | INFO    | app.agent.runtime | chat 完成：member=dad thread=dad-persist-demo latency=18ms tools=[] sources=0 mode=scripted
+09:10:36 | INFO    | app.agent.runtime | chat 完成：member=dad thread=dad-persist-demo latency=11ms tools=[] sources=0 mode=scripted
+09:11:21 | INFO    | app.rag.embeddings | 加载向量模型：C:\Users\du\Desktop\毕业实习项目实训成果物-学号姓名\.runtime\models\bge-base-zh-v1.5（device=cpu）
+09:11:32 | INFO    | datasets | TensorFlow version 2.21.0 available.
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 40687.65it/s]
+09:11:33 | INFO    | app.rag.embeddings | 向量模型加载完成
+09:11:33 | INFO    | app.rag.vector_store | 连接 pgvector 向量表：family_handbook_chunks
+09:11:33 | INFO    | app.rag.reranker | 加载重排序模型：C:\Users\du\Desktop\毕业实习项目实训成果物-学号姓名\.runtime\models\bge-reranker-v2-m3（device=cuda）
+Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]Loading weights:  10%|▉         | 38/393 [00:00<00:01, 326.31it/s]Loading weights:  21%|██        | 81/393 [00:00<00:00, 358.60it/s]Loading weights:  39%|███▉      | 154/393 [00:00<00:00, 503.77it/s]Loading weights:  52%|█████▏    | 206/393 [00:00<00:00, 464.74it/s]Loading weights:  70%|███████   | 277/393 [00:00<00:00, 521.68it/s]Loading weights:  84%|████████▍ | 330/393 [00:00<00:00, 437.19it/s]Loading weights: 100%|██████████| 393/393 [00:00<00:00, 529.67it/s]
+09:11:37 | INFO    | app.rag.reranker | 重排序模型加载完成
+09:11:42 | INFO    | app.agent.runtime | chat 完成：member=dad thread=evidence-weather-3127f4 latency=3026ms tools=['get_weather'] sources=0 mode=scripted
+09:11:43 | INFO    | app.agent.runtime | chat 完成：member=dad thread=evidence-weather-3127f4 latency=1468ms tools=['get_weather'] sources=0 mode=scripted
+09:11:43 | INFO    | app.agent.runtime | chat 完成：member=mom thread=evidence-email-3127f4 latency=20ms tools=['get_member_email', 'send_reminder_email'] sources=0 mode=scripted
+09:11:44 | INFO    | app.agent.runtime | chat 完成：member=dad thread=evidence-bills-3127f4 latency=14ms tools=['get_upcoming_bills'] sources=0 mode=scripted
+09:11:44 | INFO    | app.agent.runtime | chat 完成：member=dad thread=evidence-dad-3127f4 latency=59ms tools=['search_memory'] sources=0 mode=scripted
+09:11:44 | INFO    | app.agent.runtime | chat 完成：member=mom thread=evidence-mom-3127f4 latency=54ms tools=['search_memory'] sources=0 mode=scripted
+09:11:44 | WARNING | app.agent.runtime | 检测到疑似提示词注入输入（已审计，不执行）：member=dad thread=evidence-inject-3127f4
+09:11:44 | INFO    | app.agent.runtime | chat 完成：member=dad thread=evidence-inject-3127f4 latency=7ms tools=[] sources=0 mode=scripted
+09:11:44 | INFO    | app.agent.runtime | chat 完成：member=dad thread=evidence-member-3127f4 latency=12ms tools=['get_family_member'] sources=0 mode=scripted

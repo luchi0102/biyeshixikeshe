@@ -1,0 +1,11 @@
+{
+  "thread_id": "dad-persist-demo",
+  "member_id": "dad",
+  "answer": "好的，我记在这次对话里了：记一下，我今天下午四点要去接小雨。这只是临时安排，不会写进你的长期画像；需要我稍后提醒时再告诉我。",
+  "tool_calls": [],
+  "sources": [],
+  "latency_ms": 13,
+  "mode": "scripted",
+  "model": "scripted-family-assistant",
+  "injection_suspected": false
+}

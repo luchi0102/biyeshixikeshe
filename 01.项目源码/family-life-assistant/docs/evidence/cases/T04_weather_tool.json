@@ -1,0 +1,26 @@
+{
+  "thread_id": "evidence-weather-3127f4",
+  "response": {
+    "thread_id": "evidence-weather-3127f4",
+    "member_id": "dad",
+    "answer": "石家庄 · 12月30日（星期三）天气\n- 天气：阴，-4.5℃～4.3℃；降水概率 0%；微风（约 2 级）\n- 带伞建议：不需要带伞（明天阴，气温 -4.5℃～4.3℃，体感较舒适，适合安排日常出行。）\n- 晾晒建议：适合晒被子。\n- 数据来源：Open-Meteo 实时预报",
+    "tool_calls": [
+      {
+        "name": "get_weather",
+        "label": "天气查询",
+        "arguments": {
+          "city": "石家庄",
+          "date_offset": 1
+        },
+        "result": "石家庄 · 12月30日（星期三）天气\n- 天气：阴，-4.5℃～4.3℃；降水概率 0%；微风（约 2 级）\n- 带伞建议：不需要带伞（明天阴，气温 -4.5℃～4.3℃，体感较舒适，适合安排日常出行。）\n- 晾晒建议：适合晒被子。\n- 数据来源：Open-Meteo 实时预报",
+        "status": "success",
+        "duration_ms": 3009
+      }
+    ],
+    "sources": [],
+    "latency_ms": 3026,
+    "mode": "scripted",
+    "model": "scripted-family-assistant",
+    "injection_suspected": false
+  }
+}

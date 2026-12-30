@@ -1,0 +1,41 @@
+{
+  "status": "ok",
+  "app_name": "拾光家",
+  "version": "1.0.0",
+  "mode": "scripted",
+  "model": "scripted-family-assistant",
+  "llm_ready": true,
+  "database": {
+    "connected": true,
+    "kind": "postgresql",
+    "vector_extension": "1.0.0",
+    "chunk_count": 80,
+    "memory_count": 11,
+    "checkpoint_threads": 7,
+    "metadata_type": "jsonb"
+  },
+  "memory": {
+    "checkpointer": "postgres",
+    "long_term": "postgres",
+    "short_term_ready": true,
+    "long_term_ready": true,
+    "short_term_impl": "PostgresSaver",
+    "long_term_impl": "PostgresStore + langmem",
+    "profile_namespace": "family_profiles"
+  },
+  "rag": {
+    "embedding_model": "BAAI/bge-base-zh-v1.5",
+    "reranker_model": "BAAI/bge-reranker-v2-m3",
+    "coarse_k": 20,
+    "top_n": 5,
+    "embedding_loaded": false,
+    "reranker_loaded": false,
+    "reranker_device": "unloaded"
+  },
+  "awareness": {
+    "mcp_enabled": false,
+    "search_enabled": true,
+    "callback_logging": true
+  },
+  "datetime": "2026-12-29T09:11:20.995032+08:00"
+}

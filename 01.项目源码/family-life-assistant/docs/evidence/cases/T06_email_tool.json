@@ -1,0 +1,37 @@
+{
+  "thread_id": "evidence-email-3127f4",
+  "response": {
+    "thread_id": "evidence-email-3127f4",
+    "member_id": "mom",
+    "answer": "提醒发送成功（演练模式，未真实投递）：收件人 li.wanqing@example.com；主题《家庭提醒：周六上午去取体检报告》。已记录到发件箱。",
+    "tool_calls": [
+      {
+        "name": "get_member_email",
+        "label": "成员邮箱",
+        "arguments": {
+          "member": "妈妈"
+        },
+        "result": "李婉清（妈妈）的邮箱是 li.wanqing@example.com。",
+        "status": "success",
+        "duration_ms": 0
+      },
+      {
+        "name": "send_reminder_email",
+        "label": "提醒邮件",
+        "arguments": {
+          "to": "li.wanqing@example.com",
+          "subject": "家庭提醒：周六上午去取体检报告",
+          "body": "妈妈，您好！\n\n这是一封来自拾光家的提醒：周六上午去取体检报告。\n\n请留意时间安排，有需要随时联系家人。\n\n—— 拾光家 · 家庭生活小助手"
+        },
+        "result": "提醒发送成功（演练模式，未真实投递）：收件人 li.wanqing@example.com；主题《家庭提醒：周六上午去取体检报告》。已记录到发件箱。",
+        "status": "success",
+        "duration_ms": 1
+      }
+    ],
+    "sources": [],
+    "latency_ms": 20,
+    "mode": "scripted",
+    "model": "scripted-family-assistant",
+    "injection_suspected": false
+  }
+}

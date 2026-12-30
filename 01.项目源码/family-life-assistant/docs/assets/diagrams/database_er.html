@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>拾光家 · 数据库表结构 ER 图</title>
+<link rel="stylesheet" href="theme.css">
+<style>
+  /* ===== migration ribbon ============================================= */
+  .mig {
+    margin-top: 12px;
+    display: flex; align-items: center; gap: 10px;
+    background: linear-gradient(90deg, #FBF3E1 0%, #FCF8EF 100%);
+    border: 1px solid rgba(168,117,42,.32);
+    border-left: 3px solid var(--gold);
+    border-radius: 11px;
+    padding: 8px 12px 8px 11px;
+    position: relative;
+  }
+  .mig-badge {
+    font-family: var(--mono); font-size: 8.2px; font-weight: 700; letter-spacing: .13em;
+    color: #855A20; background: rgba(231,177,95,.28); border: 1px solid rgba(168,117,42,.28);
+    border-radius: 5px; padding: 2px 6px; white-space: nowrap;
+  }
+  .mig-t { font-family: var(--serif); font-size: 14.5px; font-weight: 700; color: var(--ink); letter-spacing: .01em; white-space: nowrap; }
+  .mig-t .m { font-family: var(--mono); font-size: 12.5px; font-weight: 700; letter-spacing: -.01em; }
+  .mig-t .old { font-family: var(--mono); font-size: 11.5px; font-weight: 600; color: var(--muted); text-decoration: line-through; text-decoration-color: rgba(216,111,69,.7); margin: 0 2px; }
+  .mig-t .new { font-family: var(--mono); font-size: 12px; font-weight: 700; color: var(--terra-deep); background: var(--terra-soft); border: 1px solid rgba(216,111,69,.28); border-radius: 4px; padding: 0 4px; margin-left: 2px; }
+  .mig-arrow { color: var(--terra); font-family: var(--mono); font-weight: 700; }
+  .mig-rule { width: 1px; height: 18px; background: rgba(168,117,42,.3); margin: 0 2px; flex-shrink: 0; }
+  .mig-d { font-size: 10px; line-height: 1.45; color: var(--muted); }
+  .mig-d b { color: var(--forest); font-weight: 600; }
+  .mig-d .m { font-family: var(--mono); font-size: 9.2px; color: var(--forest); font-weight: 500; }
+  .mig-r { margin-left: auto; font-size: 9px; color: var(--muted); white-space: nowrap; letter-spacing: .02em; }
+
+  /* ===== cluster layout =============================================== */
+  .er-top { display: flex; gap: 22px; align-items: flex-start; margin-top: 13px; }
+  .er-col.rag-col { width: 420px; flex-shrink: 0; }
+  .er-col.store-col { flex: 1; min-width: 0; }
+  .er-col .sec-head { margin-bottom: 7px; }
+  .er-col .sec-title { font-size: 15.5px; }
+  .er-col .sec-en { font-size: 8.2px; letter-spacing: .14em; }
+  .er-col .sec-note { font-size: 9.4px; }
+
+  .er-panel {
+    background: #FBF8F1;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 11px 12px 11px;
+    box-shadow: var(--shadow-card);
+    position: relative;
+  }
+  .rag-panel { background: linear-gradient(180deg, #FDFAF5 0%, #FBF7EF 100%); }
+  .store-panel { background: linear-gradient(180deg, #FDFAF4 0%, #FAF6EC 100%); }
+
+  /* short memory wide panel */
+  .er-short { margin-top: 12px; }
+  .er-short .sec-head { margin-bottom: 7px; }
+  .er-short .sec-title { font-size: 15.5px; }
+  .er-short .sec-en { font-size: 8.2px; letter-spacing: .14em; }
+  .short-panel { background: linear-gradient(180deg, #F9FBF7 0%, #F4F8F2 100%); padding: 12px 12px 36px; }
+
+  /* ===== tables ======================================================= */
+  .tbl {
+    background: #FFFDF9;
+    border: 1px solid rgba(33,60,51,.15);
+    border-radius: 11px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 8px 18px -18px rgba(23,35,31,.5);
+  }
+  .tbl-head {
+    display: flex; align-items: center; gap: 6px;
+    padding: 7px 10px 6px;
+    border-bottom: 1px solid var(--line-soft);
+    background: linear-gradient(90deg, #F7FAF5 0%, #FCFBF7 100%);
+    min-height: 31px;
+  }
+  .tbl.a .tbl-head { background: linear-gradient(90deg, #FBF1E9 0%, #FDF9F3 100%); }
+  .tbl.b .tbl-head { background: linear-gradient(90deg, #FBF4E5 0%, #FDF9F1 100%); }
+  .tbl.c .tbl-head { background: linear-gradient(90deg, #EDF4EB 0%, #F8FAF5 100%); }
+  .tbl-name { font-family: var(--mono); font-size: 12.3px; font-weight: 700; color: var(--ink); letter-spacing: -.015em; white-space: nowrap; }
+  .tbl-badge {
+    margin-left: auto; flex-shrink: 0;
+    font-size: 8.2px; font-weight: 600; letter-spacing: .04em;
+    border-radius: 5px; padding: 1px 5px; white-space: nowrap;
+  }
+  .tbl.a .tbl-badge { color: var(--terra-deep); background: rgba(216,111,69,.10); border: 1px solid rgba(216,111,69,.24); }
+  .tbl.b .tbl-badge { color: #855A20; background: rgba(231,177,95,.16); border: 1px solid rgba(168,117,42,.26); }
+  .tbl.c .tbl-badge { color: var(--forest); background: rgba(221,232,220,.68); border: 1px solid rgba(33,60,51,.13); }
+
+  .tbl-cols {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 3px 10px 2px;
+    font-family: var(--mono); font-size: 7.4px; font-weight: 600; letter-spacing: .13em;
+    color: var(--muted-2); text-transform: uppercase;
+  }
+  .tbl-row {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 7px;
+    padding: 2.5px 10px;
+    line-height: 1.45;
+  }
+  .tbl-row .f {
+    font-family: var(--mono); font-size: 10.3px; font-weight: 500; color: var(--forest);
+    white-space: nowrap; letter-spacing: -.01em;
+  }
+  .tbl-row.pk .f {
+    text-decoration: underline; text-decoration-style: dotted; text-underline-offset: 2.5px;
+    text-decoration-color: rgba(216,111,69,.72); text-decoration-thickness: 1px;
+  }
+  .tbl-row .ty {
+    font-family: var(--mono); font-size: 8.7px; color: var(--muted);
+    white-space: nowrap; text-align: right; letter-spacing: -.01em;
+  }
+  .tbl-row .ty.terra { color: var(--terra-deep); font-weight: 600; }
+  .tbl-row .ty.gold { color: #855A20; font-weight: 700; }
+  .tbl-row.hl-gold { background: rgba(231,177,95,.13); }
+  .tbl-row.hl-vector { background: rgba(216,111,69,.055); }
+  .tbl-sub {
+    padding: 0 10px 4px 10px;
+    font-family: var(--mono); font-size: 8.2px; color: #8A6425; line-height: 1.45;
+    background: rgba(231,177,95,.13);
+    border-top: 1px dashed rgba(168,117,42,.18);
+  }
+  .tbl-foot {
+    display: flex; align-items: center; gap: 6px;
+    margin-top: 3px;
+    padding: 4px 10px 5px;
+    border-top: 1px solid var(--line-soft);
+    font-family: var(--mono); font-size: 8.1px; color: var(--muted); line-height: 1.45;
+    letter-spacing: -.01em;
+    background: rgba(33,60,51,.022);
+  }
+  .tbl-foot .pk { color: var(--forest); font-weight: 600; white-space: nowrap; }
+  .tbl-foot .pk b { color: var(--terra-deep); font-weight: 700; margin-right: 2px; }
+  .tbl-foot .fr { margin-left: auto; white-space: nowrap; color: var(--muted); }
+
+  /* ===== RAG notes ==================================================== */
+  .er-notes { margin-top: 9px; display: flex; flex-direction: column; gap: 3px; }
+  .er-note-row { display: flex; align-items: baseline; gap: 7px; font-size: 9.4px; line-height: 1.5; color: var(--muted); }
+  .er-note-row .en-k {
+    flex-shrink: 0; width: 52px; font-size: 8.2px; font-weight: 600; color: var(--forest);
+    background: var(--sage-tint); border: 1px solid rgba(33,60,51,.10); border-radius: 4px;
+    text-align: center; padding: 0 3px; white-space: nowrap;
+  }
+  .er-note-row .m { font-family: var(--mono); font-size: 8.9px; color: var(--forest); font-weight: 500; }
+  .er-note-row .dim { color: var(--muted); }
+
+  /* ===== store pair & note ============================================ */
+  .store-pair { display: flex; align-items: center; gap: 56px; }
+  .tbl.t-store { width: 272px; flex-shrink: 0; }
+  .tbl.t-sv { width: 272px; flex-shrink: 0; }
+  .store-note {
+    margin-top: 9px; padding: 6px 9px;
+    background: rgba(231,177,95,.12);
+    border: 1px solid rgba(168,117,42,.22);
+    border-radius: 8px;
+    font-size: 9.4px; line-height: 1.55; color: #6D4B19;
+  }
+  .store-note .m { font-family: var(--mono); font-size: 8.8px; font-weight: 600; color: #6D4B19; }
+  .store-note b { color: var(--forest); font-weight: 600; }
+
+  /* ===== short-memory row ============================================= */
+  .short-row { display: flex; align-items: flex-start; gap: 58px; }
+  .tbl.t-cp { width: 308px; flex-shrink: 0; }
+  .tbl.t-blobs { width: 308px; flex-shrink: 0; }
+  .tbl.t-writes { width: 310px; flex-shrink: 0; }
+  .short-row .tbl-row { padding-top: 2.5px; padding-bottom: 2.5px; }
+
+  /* ===== bottom caution + migrations ================================== */
+  .er-bottom { display: flex; gap: 13px; margin-top: 11px; align-items: stretch; }
+  .caution {
+    flex: 1; min-width: 0;
+    display: flex; align-items: center; gap: 10px;
+    background: linear-gradient(90deg, #FDF4EE 0%, #FCF8F2 100%);
+    border: 1px solid rgba(216,111,69,.26);
+    border-left: 3px solid var(--terra);
+    border-radius: 11px;
+    padding: 7px 12px 7px 10px;
+  }
+  .caution .ca-ico {
+    flex-shrink: 0; width: 24px; height: 24px; border-radius: 8px;
+    background: var(--terra); color: #FFF9F2;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-family: var(--serif); font-size: 15px; font-weight: 700;
+  }
+  .caution .ca-body { min-width: 0; }
+  .caution .ca-t { font-family: var(--serif); font-size: 12.5px; font-weight: 700; color: var(--ink); letter-spacing: .02em; }
+  .caution .ca-d { font-size: 9.5px; line-height: 1.5; color: var(--muted); margin-top: 1px; }
+  .caution .ca-d .m { font-family: var(--mono); font-size: 8.8px; color: var(--forest); }
+
+  .mig-tables {
+    width: 468px; flex-shrink: 0;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    padding: 7px 10px 8px;
+  }
+  .mt-k { font-size: 9.2px; font-weight: 600; color: var(--forest); letter-spacing: .02em; }
+  .mt-k span { font-family: var(--mono); font-size: 8px; font-weight: 500; color: var(--muted); margin-left: 4px; }
+  .mt-row { display: flex; gap: 5px; margin-top: 4px; }
+  .mini {
+    flex: 1; min-width: 0;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--paper-warm); border: 1px solid var(--line-soft);
+    border-radius: 5px; padding: 2px 4px;
+    font-family: var(--mono); font-size: 8.2px; font-weight: 600; color: var(--forest);
+    white-space: nowrap; letter-spacing: -.01em;
+  }
+  .mini i { font-style: normal; font-weight: 500; color: var(--muted); margin-left: 3px; }
+
+  .legend-line {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    margin-top: 7px; font-size: 8.9px; color: var(--muted); line-height: 1.45;
+  }
+  .legend-line b { color: var(--forest); font-weight: 600; }
+  .legend-line .m { font-family: var(--mono); font-size: 8.4px; color: var(--forest); }
+  .legend-line .lg-items { display: flex; align-items: center; gap: 14px; }
+  .legend-line .lg-items span { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+</style>
+</head>
+<body>
+<div class="canvas" id="er-canvas">
+
+  <header class="masthead">
+    <div class="mast-main">
+      <div class="eyebrow">
+        <span class="no">FIG. 05</span><span class="rule"></span>
+        <span>Database ER</span><span class="cn">数据库表结构 · 核心字段</span>
+      </div>
+      <h1>数据库表结构 <span class="accent">ER 图</span></h1>
+      <p class="lede" style="max-width:830px">九张表、三类数据：知识库独立存放；会话与画像交给 LangGraph 扩展表，由迁移自动创建。</p>
+    </div>
+    <div class="mast-side">
+      <div class="brand">
+        <svg width="42" height="42" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+          <path d="M5.5 22.5 22 8l16.5 14.5" stroke="#213C33" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M10.3 20.6v13.2a2 2 0 0 0 2 2h19.4a2 2 0 0 0 2-2V20.6" stroke="#213C33" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="30.6" cy="13.4" r="3.9" fill="#D86F45"/>
+          <rect x="19.4" y="24.2" width="5.4" height="7" rx="1.2" fill="#E7B15F" stroke="#213C33" stroke-width="1.6"/>
+        </svg>
+        <div>
+          <span class="brand-cn">拾光家</span>
+          <span class="brand-en">SHIGUANG HOME</span>
+        </div>
+      </div>
+      <div class="plate-meta"><span>系统设计图版</span><span class="sep"></span><b>05 / 05</b></div>
+    </div>
+  </header>
+
+  <!-- migration ribbon -->
+  <div class="mig">
+    <span class="mig-badge">MIGRATION</span>
+    <span class="mig-t"><span class="m">langchain_metadata</span>：<span class="old">json</span><span class="mig-arrow">→</span><span class="new">jsonb</span></span>
+    <span class="mig-rule"></span>
+    <span class="mig-d">可建 <b>GIN 索引</b>，支持 <span class="m">-&gt;&gt;</span> 取值与按 <span class="m">chapter / tags</span> 过滤；字段结构不变。</span>
+    <span class="mig-r">核心字段摘录 · 以实际迁移脚本为准</span>
+  </div>
+
+  <!-- ===== row 1: RAG knowledge + long-term store ===== -->
+  <div class="er-top">
+    <section class="er-col rag-col">
+      <div class="sec-head">
+        <span class="sec-tag terra">A</span>
+        <span class="sec-title">知识库 · RAG</span><span class="sec-en">KNOWLEDGE</span>
+        <span class="sec-rule"></span>
+        <span class="sec-note">应用自建表</span>
+      </div>
+      <div class="er-panel rag-panel">
+        <div class="tbl a" id="tbl-chunks">
+          <div class="tbl-head">
+            <span class="tbl-name">family_handbook_chunks</span>
+            <span class="tbl-badge">RAG 知识库</span>
+          </div>
+          <div class="tbl-cols"><span>字段 · FIELD</span><span>类型 · TYPE</span></div>
+          <div class="tbl-row pk"><span class="f">langchain_id</span><span class="ty">uuid</span></div>
+          <div class="tbl-row"><span class="f">content</span><span class="ty">text</span></div>
+          <div class="tbl-row hl-vector"><span class="f">embedding</span><span class="ty terra">vector(768)</span></div>
+          <div class="tbl-row hl-gold"><span class="f">langchain_metadata</span><span class="ty gold">jsonb</span></div>
+          <div class="tbl-sub">↳ chapter · section · tags · source</div>
+          <div class="tbl-foot"><span class="pk"><b>PK</b> langchain_id</span><span class="fr">1 行 = 1 个 chunk</span></div>
+        </div>
+        <div class="er-notes">
+          <div class="er-note-row"><span class="en-k">向量索引</span><span><span class="m">HNSW</span><span class="dim"> · embedding · vector_cosine_ops</span></span></div>
+          <div class="er-note-row"><span class="en-k">元数据查询</span><span><span class="m">jsonb</span><span class="dim"> · 支持 -&gt;&gt; / @&gt; 过滤；可按需建 GIN 索引</span></span></div>
+          <div class="er-note-row"><span class="en-k">独立存放</span><span class="dim">应用自建，不参与 LangGraph 迁移；由 PGVectorStore 读写</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="er-col store-col">
+      <div class="sec-head">
+        <span class="sec-tag gold">B</span>
+        <span class="sec-title">长期记忆 · Store + langmem</span><span class="sec-en">LONG-TERM</span>
+        <span class="sec-rule"></span>
+        <span class="sec-note">按 namespace 隔离</span>
+      </div>
+      <div class="er-panel store-panel">
+        <div class="store-pair">
+          <div class="tbl b t-store" id="tbl-store">
+            <div class="tbl-head">
+              <span class="tbl-name">store</span>
+              <span class="tbl-badge">成员画像</span>
+            </div>
+            <div class="tbl-cols"><span>字段 · FIELD</span><span>类型 · TYPE</span></div>
+            <div class="tbl-row pk"><span class="f">prefix</span><span class="ty">text</span></div>
+            <div class="tbl-row pk"><span class="f">key</span><span class="ty">text</span></div>
+            <div class="tbl-row hl-gold"><span class="f">value</span><span class="ty gold">jsonb</span></div>
+            <div class="tbl-row"><span class="f">created_at</span><span class="ty">timestamptz</span></div>
+            <div class="tbl-row"><span class="f">updated_at</span><span class="ty">timestamptz</span></div>
+            <div class="tbl-foot"><span class="pk"><b>PK</b> (prefix, key)</span></div>
+          </div>
+          <div class="tbl b t-sv" id="tbl-store-vectors">
+            <div class="tbl-head">
+              <span class="tbl-name">store_vectors</span>
+              <span class="tbl-badge">语义检索</span>
+            </div>
+            <div class="tbl-cols"><span>字段 · FIELD</span><span>类型 · TYPE</span></div>
+            <div class="tbl-row pk"><span class="f">prefix</span><span class="ty">text</span></div>
+            <div class="tbl-row pk"><span class="f">key</span><span class="ty">text</span></div>
+            <div class="tbl-row pk"><span class="f">field</span><span class="ty">text</span></div>
+            <div class="tbl-row hl-vector"><span class="f">embedding</span><span class="ty terra">vector(768)</span></div>
+            <div class="tbl-foot"><span class="pk"><b>PK</b> (prefix, key, field)</span></div>
+          </div>
+        </div>
+        <div class="store-note">
+          <span class="m">namespace = ("family_profiles", member_id)</span> 对应 <b>prefix / key</b> 维度；<br><span class="m">value</span>（jsonb）存画像正文，<span class="m">store_vectors</span> 供 langmem 语义检索。
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===== row 2: short-term checkpointer ===== -->
+  <section class="er-short">
+    <div class="sec-head">
+      <span class="sec-tag">C</span>
+      <span class="sec-title">短记忆 · LangGraph Checkpointer</span><span class="sec-en">CHECKPOINTER</span>
+      <span class="sec-rule"></span>
+      <span class="sec-note">由 LangGraph 迁移自动创建 · 不要手改 · 逻辑关联，非数据库外键</span>
+    </div>
+    <div class="er-panel short-panel">
+      <div class="short-row">
+        <div class="tbl c t-cp" id="tbl-checkpoints">
+          <div class="tbl-head">
+            <span class="tbl-name">checkpoints</span>
+            <span class="tbl-badge">会话快照</span>
+          </div>
+          <div class="tbl-cols"><span>字段 · FIELD</span><span>类型 · TYPE</span></div>
+          <div class="tbl-row pk"><span class="f">thread_id</span><span class="ty">text</span></div>
+          <div class="tbl-row pk"><span class="f">checkpoint_ns</span><span class="ty">text</span></div>
+          <div class="tbl-row pk"><span class="f">checkpoint_id</span><span class="ty">text</span></div>
+          <div class="tbl-row"><span class="f">parent_checkpoint_id</span><span class="ty">text</span></div>
+          <div class="tbl-row"><span class="f">type</span><span class="ty">text</span></div>
+          <div class="tbl-row hl-gold"><span class="f">checkpoint</span><span class="ty gold">jsonb</span></div>
+          <div class="tbl-row hl-gold"><span class="f">metadata</span><span class="ty gold">jsonb</span></div>
+          <div class="tbl-foot"><span class="pk"><b>PK</b> (thread_id, checkpoint_ns, checkpoint_id)</span></div>
+        </div>
+
+        <div class="tbl c t-blobs" id="tbl-blobs">
+          <div class="tbl-head">
+            <span class="tbl-name">checkpoint_blobs</span>
+            <span class="tbl-badge">通道数据</span>
+          </div>
+          <div class="tbl-cols"><span>字段 · FIELD</span><span>类型 · TYPE</span></div>
+          <div class="tbl-row pk"><span class="f">thread_id</span><span class="ty">text</span></div>
+          <div class="tbl-row pk"><span class="f">checkpoint_ns</span><span class="ty">text</span></div>
+          <div class="tbl-row pk"><span class="f">channel</span><span class="ty">text</span></div>
+          <div class="tbl-row pk"><span class="f">version</span><span class="ty">text</span></div>
+          <div class="tbl-row"><span class="f">type</span><span class="ty">text</span></div>
+          <div class="tbl-row"><span class="f">blob</span><span class="ty">bytea</span></div>
+          <div class="tbl-foot"><span class="pk"><b>PK</b> (thread_id, checkpoint_ns, channel, version)</span></div>
+        </div>
+
+        <div class="tbl c t-writes" id="tbl-writes">
+          <div class="tbl-head">
+            <span class="tbl-name">checkpoint_writes</span>
+            <span class="tbl-badge">写入记录</span>
+          </div>
+          <div class="tbl-cols"><span>字段 · FIELD</span><span>类型 · TYPE</span></div>
+          <div class="tbl-row pk"><span class="f">thread_id</span><span class="ty">text</span></div>
+          <div class="tbl-row pk"><span class="f">checkpoint_ns</span><span class="ty">text</span></div>
+          <div class="tbl-row pk"><span class="f">checkpoint_id</span><span class="ty">text</span></div>
+          <div class="tbl-row pk"><span class="f">task_id</span><span class="ty">text</span></div>
+          <div class="tbl-row pk"><span class="f">idx</span><span class="ty">integer</span></div>
+          <div class="tbl-row"><span class="f">channel</span><span class="ty">text</span></div>
+          <div class="tbl-row"><span class="f">type</span><span class="ty">text</span></div>
+          <div class="tbl-row"><span class="f">blob</span><span class="ty">bytea</span></div>
+          <div class="tbl-row"><span class="f">task_path</span><span class="ty">text</span></div>
+          <div class="tbl-foot"><span class="pk"><b>PK</b> (thread_id, checkpoint_ns, checkpoint_id, task_id, idx)</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== bottom: caution + migrations ===== -->
+  <div class="er-bottom">
+    <div class="caution">
+      <span class="ca-ico">!</span>
+      <div class="ca-body">
+        <div class="ca-t">自动迁移 · 请勿手改</div>
+        <div class="ca-d"><span class="m">checkpoint</span> / <span class="m">store</span> 系表与 <span class="m">*_migrations</span> 由 LangGraph 迁移自动创建；<br>应用经 <span class="m">PostgresSaver</span> / <span class="m">PostgresStore</span> 读写，不直接改表结构。</div>
+      </div>
+    </div>
+    <div class="mig-tables">
+      <div class="mt-k">迁移版本表 <span>由扩展自动创建 · v int PK</span></div>
+      <div class="mt-row">
+        <span class="mini">checkpoint_migrations</span>
+        <span class="mini">store_migrations</span>
+        <span class="mini">vector_migrations</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="legend-line">
+    <div class="lg-items">
+      <span><b>图例</b></span>
+      <span><span class="m">下划线</span> = 主键字段（复合主键见各表 PK 注）</span>
+      <span><span class="m">1 : N</span> = 逻辑关联，非数据库外键</span>
+      <span><span class="m">vector(768)</span> = pgvector 扩展列</span>
+      <span><span class="m">jsonb</span> = 结构化元数据 / 状态</span>
+    </div>
+    <div>字段为<strong>核心字段摘录</strong>，以项目实际迁移与建库脚本为准</div>
+  </div>
+
+  <footer class="colophon">
+    <div class="col-left"><span class="mark"></span><span>拾光家 · 基于 LangChain 与 RAG 的家庭生活小助手</span></div>
+    <div class="col-mid">把琐碎交给助手，把时间留给家人。</div>
+    <div class="col-right">DATABASE ER · 05 / 05</div>
+  </footer>
+</div>
+
+<script src="wires.js"></script>
+<script>
+  createWiring([
+    { from: '#tbl-store', to: '#tbl-store-vectors', fromSide: 'right', toSide: 'left', fromT: 0.5, toT: 0.5,
+      color: 'gold', crow: true, label: '1 : N', labelDy: -15, labelBg: '#FBF8F1', labelSize: 10.5, width: 1.6 },
+    { from: '#tbl-checkpoints', to: '#tbl-blobs', fromSide: 'right', toSide: 'left', fromT: 0.395, toT: 0.435,
+      color: 'forest', crow: true, label: '1 : N', labelDy: -15, labelBg: '#F9FBF7', labelSize: 10.5, width: 1.6 },
+    { from: '#tbl-checkpoints', to: '#tbl-writes', fromSide: 'bottom', toSide: 'bottom', fromT: 0.5, toT: 0.5,
+      color: 'forest', crow: true, label: '1 : N · 逻辑关联', labelAt: 'longest', labelBg: '#F9FBF7', labelSize: 9.8, width: 1.6 }
+  ]);
+</script>
+</body>
+</html>

@@ -1,0 +1,405 @@
+{
+  "family_name": "张先生一家",
+  "version": "1.0.0",
+  "timezone": "Asia/Shanghai",
+  "weekday_order": ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"],
+  "weekday_labels": {
+    "monday": "周一",
+    "tuesday": "周二",
+    "wednesday": "周三",
+    "thursday": "周四",
+    "friday": "周五",
+    "saturday": "周六",
+    "sunday": "周日"
+  },
+  "weekly_schedule": {
+    "monday": [
+      {"time": "07:30", "title": "爷爷早餐后服降压药", "tag": "用药", "member_id": "grandpa", "status": "todo"},
+      {"time": "08:00", "title": "奶奶早餐后服二甲双胍", "tag": "用药", "member_id": "grandma", "status": "todo"},
+      {"time": "16:10", "title": "接小雨放学", "tag": "接送", "member_id": "child", "status": "todo"},
+      {"time": "19:00", "title": "作业辅导", "tag": "学习", "member_id": "child", "status": "todo"}
+    ],
+    "tuesday": [
+      {"time": "07:30", "title": "爷爷早餐后服降压药", "tag": "用药", "member_id": "grandpa", "status": "todo"},
+      {"time": "08:00", "title": "奶奶早餐后服二甲双胍", "tag": "用药", "member_id": "grandma", "status": "todo"},
+      {"time": "16:10", "title": "接小雨放学", "tag": "接送", "member_id": "child", "status": "todo"},
+      {"time": "19:00", "title": "作业辅导", "tag": "学习", "member_id": "child", "status": "todo"}
+    ],
+    "wednesday": [
+      {"time": "07:30", "title": "爷爷早餐后服降压药", "tag": "用药", "member_id": "grandpa", "status": "todo"},
+      {"time": "16:40", "title": "爷爷接小雨（17:10 妈妈送琴行）", "tag": "接送", "member_id": "child", "status": "todo"},
+      {"time": "17:30", "title": "钢琴课（博雅琴行 3 楼 302 琴房）", "tag": "兴趣课", "member_id": "child", "status": "todo"},
+      {"time": "18:30", "title": "爸爸从琴行接小雨", "tag": "接送", "member_id": "child", "status": "todo"}
+    ],
+    "thursday": [
+      {"time": "07:30", "title": "爷爷早餐后服降压药", "tag": "用药", "member_id": "grandpa", "status": "todo"},
+      {"time": "08:00", "title": "奶奶早餐后服二甲双胍", "tag": "用药", "member_id": "grandma", "status": "todo"},
+      {"time": "16:10", "title": "接小雨放学", "tag": "接送", "member_id": "child", "status": "todo"},
+      {"time": "19:00", "title": "作业辅导", "tag": "学习", "member_id": "child", "status": "todo"}
+    ],
+    "friday": [
+      {"time": "07:30", "title": "爷爷早餐后服降压药", "tag": "用药", "member_id": "grandpa", "status": "todo"},
+      {"time": "08:00", "title": "奶奶早餐后服二甲双胍", "tag": "用药", "member_id": "grandma", "status": "todo"},
+      {"time": "15:40", "title": "接小雨放学", "tag": "接送", "member_id": "child", "status": "todo"},
+      {"time": "16:30", "title": "校园足球社团（操场）", "tag": "兴趣课", "member_id": "child", "status": "todo"}
+    ],
+    "saturday": [
+      {"time": "07:30", "title": "爷爷早餐后服降压药", "tag": "用药", "member_id": "grandpa", "status": "todo"},
+      {"time": "08:00", "title": "奶奶早餐后服二甲双胍", "tag": "用药", "member_id": "grandma", "status": "todo"},
+      {"time": "09:00", "title": "家庭大扫除", "tag": "家务", "member_id": "mom", "status": "todo"},
+      {"time": "19:00", "title": "周六晚餐（爸爸下厨）", "tag": "餐食", "member_id": "dad", "status": "todo"}
+    ],
+    "sunday": [
+      {"time": "07:30", "title": "爷爷早餐后服降压药", "tag": "用药", "member_id": "grandpa", "status": "todo"},
+      {"time": "08:00", "title": "奶奶早餐后服二甲双胍", "tag": "用药", "member_id": "grandma", "status": "todo"},
+      {"time": "09:00", "title": "买菜与准备一周水果", "tag": "采购", "member_id": "mom", "status": "todo"},
+      {"time": "20:00", "title": "爸爸本周对账", "tag": "记账", "member_id": "dad", "status": "todo"}
+    ]
+  },
+  "daily_medications": [
+    {"time": "07:30", "title": "爷爷早餐后服苯磺酸氨氯地平片 5mg（1 片）", "tag": "用药", "member_id": "grandpa", "status": "todo"},
+    {"time": "08:00", "title": "奶奶早餐后服二甲双胍片 0.5g（1 片）", "tag": "用药", "member_id": "grandma", "status": "todo"},
+    {"time": "19:30", "title": "奶奶晚餐后半小时服二甲双胍片 0.5g（1 片）", "tag": "用药", "member_id": "grandma", "status": "todo"}
+  ],
+  "health_checks": [
+    {
+      "title": "爷爷测血压并记录",
+      "tag": "健康",
+      "member_id": "grandpa",
+      "rule": "每周一、三、五 08:00",
+      "weekdays": ["monday", "wednesday", "friday"],
+      "time": "08:00",
+      "location": "客厅血压记录本"
+    },
+    {
+      "title": "奶奶测空腹血糖并记录",
+      "tag": "健康",
+      "member_id": "grandma",
+      "rule": "每天 06:30–07:00",
+      "weekdays": ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"],
+      "time": "06:30",
+      "window": "06:30–07:00"
+    }
+  ],
+  "upcoming_rules": [
+    {
+      "id": "water-bill",
+      "title": "水费",
+      "tag": "水费",
+      "amount": null,
+      "member_id": "dad",
+      "rule": "每月 10 日前缴纳上月水费",
+      "schedule": {"frequency": "monthly", "day": 10},
+      "date": null,
+      "note": "户号 SJZ-0000-1024；石家庄供水公众号 / 支付宝生活缴费；欠费咨询 0311-0000-2333。"
+    },
+    {
+      "id": "electricity-bill",
+      "title": "电费",
+      "tag": "电费",
+      "amount": null,
+      "member_id": "dad",
+      "rule": "每月 15 日前缴纳上月电费",
+      "schedule": {"frequency": "monthly", "day": 15},
+      "date": null,
+      "note": "户号 HE-0000-2203；网上国网 App / 微信；供电服务热线 95598；建议提前 2 天缴纳。"
+    },
+    {
+      "id": "gas-bill",
+      "title": "燃气费",
+      "tag": "燃气",
+      "amount": null,
+      "member_id": "dad",
+      "rule": "每月 20 日前缴纳上月燃气费",
+      "schedule": {"frequency": "monthly", "day": 20},
+      "date": null,
+      "note": "户号 RQ-0000-2203；石家庄燃气公众号 / 营业厅；燃气抢修 0311-0000-5678。"
+    },
+    {
+      "id": "property-parking-fee",
+      "title": "物业费及车位管理费",
+      "title_template": "物业费 · {year} 年{quarter_name}",
+      "tag": "物业",
+      "amount": "540.00",
+      "member_id": "dad",
+      "rule": "每季度第一个月（1、4、7、10 月）10 日前缴纳",
+      "schedule": {"frequency": "quarterly", "months": [1, 4, 7, 10], "day": 10},
+      "date": null,
+      "note": "物业费 360 元/季度 + 车位管理费 180 元/季度 = 540 元/季度；物业费户号 WY-3-2-502，车位管理费户号 CW-B2-217；2027 年第一季度截止 2027-01-10。"
+    },
+    {
+      "id": "phone-plan",
+      "title": "张明远手机套餐（自动扣款）",
+      "tag": "通讯",
+      "amount": "129.00",
+      "member_id": "dad",
+      "rule": "每月 28 日自动扣款",
+      "schedule": {"frequency": "monthly", "day": 28},
+      "date": null,
+      "note": "129 元/月；银行代扣；月初留意余额。"
+    },
+    {
+      "id": "broadband",
+      "title": "联通宽带（自动扣款）",
+      "tag": "宽带",
+      "amount": null,
+      "member_id": "dad",
+      "rule": "每月 30 日前自动扣款",
+      "schedule": {"frequency": "monthly", "day": 30},
+      "date": null,
+      "note": "中国联通 1000M；宽带账号 0311-0000-0000；银行代扣。"
+    },
+    {
+      "id": "school-meal",
+      "title": "小雨学校餐费",
+      "tag": "学校",
+      "amount": null,
+      "member_id": "child",
+      "rule": "每月 1–5 日缴纳",
+      "schedule": {"frequency": "monthly", "day": 5},
+      "date": null,
+      "note": "班级小程序缴纳；小雨学号后四位 0902；schedule.day=5 为每月缴费截止日，实际窗口为 1–5 日。"
+    },
+    {
+      "id": "grandpa-followup",
+      "title": "爷爷复诊续方 · 李静医生",
+      "tag": "健康",
+      "amount": null,
+      "member_id": "grandpa",
+      "rule": "每月最后一个周五 08:30",
+      "schedule": {"frequency": "monthly_last_weekday", "weekday": "friday", "time": "08:30"},
+      "time": "08:30",
+      "location": "裕华区槐安路社区卫生服务中心",
+      "date": null,
+      "note": "李静医生；2027 年 1 月复诊日为 2027-01-29；药盒余量不足 5 天时提前续方。"
+    },
+    {
+      "id": "family-meeting",
+      "title": "家庭会议",
+      "tag": "家庭",
+      "amount": null,
+      "member_id": "dad",
+      "rule": "每月第一个周日 19:30",
+      "schedule": {"frequency": "monthly_first_weekday", "weekday": "sunday", "time": "19:30"},
+      "time": "19:30",
+      "location": "客厅",
+      "date": null,
+      "note": "议程：上月账单复盘、下月日程、小雨的议题。"
+    },
+    {
+      "id": "family-day",
+      "title": "家庭日",
+      "tag": "家庭",
+      "amount": null,
+      "member_id": "mom",
+      "rule": "每月最后一个周日",
+      "schedule": {"frequency": "monthly_last_weekday", "weekday": "sunday"},
+      "date": null,
+      "note": "全家外出或一起活动，尽量不看手机；可去植物园、图书馆或近郊徒步。"
+    },
+    {
+      "id": "annual-checkup",
+      "title": "全家年度体检",
+      "tag": "健康",
+      "amount": null,
+      "member_id": "dad",
+      "rule": "每年 10 月",
+      "schedule": {"frequency": "yearly", "month": 10, "day": 1},
+      "date": null,
+      "note": "石家庄市人民医院健康管理中心；爷爷奶奶重点查血压、血糖、血脂、肝肾功能。"
+    },
+    {
+      "id": "parent-meeting-2027",
+      "title": "小雨家长会",
+      "tag": "学校",
+      "amount": null,
+      "member_id": "dad",
+      "date": "2027-01-08",
+      "time": "18:30",
+      "rule": null,
+      "location": "三年级（2）班教室",
+      "note": "由爸爸参加，需带笔记本和笔。"
+    },
+    {
+      "id": "winter-break-start",
+      "title": "小雨寒假开始",
+      "tag": "学校",
+      "amount": null,
+      "member_id": "child",
+      "date": "2027-01-24",
+      "rule": null,
+      "note": "寒假作业每天上午完成 40 分钟，阅读打卡不间断；2027-02-22 开学。"
+    },
+    {
+      "id": "travel-insurance",
+      "title": "购买旅游意外险（旅行待办）",
+      "tag": "旅行",
+      "amount": null,
+      "member_id": "dad",
+      "date": "2027-01-25",
+      "rule": "2027-01-25 前完成",
+      "note": "寒假旅行行前待办之一。"
+    },
+    {
+      "id": "travel-tickets",
+      "title": "预订景区门票（旅行待办）",
+      "tag": "旅行",
+      "amount": null,
+      "member_id": "dad",
+      "date": "2027-01-26",
+      "rule": "2027-01-26 前完成",
+      "note": "寒假旅行行前待办之一。"
+    },
+    {
+      "id": "travel-car",
+      "title": "确认当地包车（旅行待办）",
+      "tag": "旅行",
+      "amount": null,
+      "member_id": "dad",
+      "date": "2027-01-28",
+      "rule": "2027-01-28 确认",
+      "note": "寒假旅行行前待办之一。"
+    },
+    {
+      "id": "travel-departure",
+      "title": "寒假旅行出发 · 西双版纳亲子 5 日游",
+      "tag": "旅行",
+      "amount": "20000.00",
+      "member_id": "dad",
+      "date": "2027-01-30",
+      "time": "08:10",
+      "rule": null,
+      "note": "河北航空 NS3267，石家庄正定机场 T2 08:10 起飞；行程 2027-01-30 至 2027-02-03，5 天 4 晚；预算 20,000 元。"
+    },
+    {
+      "id": "winter-break-end",
+      "title": "寒假结束 · 新学期开学",
+      "tag": "学校",
+      "amount": null,
+      "member_id": "child",
+      "date": "2027-02-22",
+      "rule": null,
+      "note": "小雨 2027 年寒假结束，2 月 22 日开学。"
+    }
+  ],
+  "anniversaries": [
+    {
+      "id": "dad-birthday",
+      "title": "爸爸生日",
+      "member_id": "dad",
+      "date": "1985-10-16",
+      "month": 10,
+      "day": 16,
+      "recurring": "yearly",
+      "next_date": "2027-10-16",
+      "note": "张明远生日，10 月 16 日。"
+    },
+    {
+      "id": "mom-birthday",
+      "title": "妈妈生日",
+      "member_id": "mom",
+      "date": "1987-05-08",
+      "month": 5,
+      "day": 8,
+      "recurring": "yearly",
+      "next_date": "2027-05-08",
+      "note": "李婉清生日，5 月 8 日。"
+    },
+    {
+      "id": "child-birthday",
+      "title": "小雨生日",
+      "member_id": "child",
+      "date": "2017-09-02",
+      "month": 9,
+      "day": 2,
+      "recurring": "yearly",
+      "next_date": "2027-09-02",
+      "note": "张小雨生日，9 月 2 日。"
+    },
+    {
+      "id": "grandpa-birthday",
+      "title": "爷爷生日",
+      "member_id": "grandpa",
+      "date": "1958-08-20",
+      "month": 8,
+      "day": 20,
+      "recurring": "yearly",
+      "next_date": "2027-08-20",
+      "note": "张建国生日，8 月 20 日。"
+    },
+    {
+      "id": "grandma-birthday",
+      "title": "奶奶生日",
+      "member_id": "grandma",
+      "date": "1960-11-03",
+      "month": 11,
+      "day": 3,
+      "recurring": "yearly",
+      "next_date": "2027-11-03",
+      "note": "王秀兰生日，11 月 3 日。"
+    },
+    {
+      "id": "parents-wedding-anniversary",
+      "title": "爸爸妈妈结婚纪念日",
+      "member_id": "dad",
+      "date": "2011-05-20",
+      "month": 5,
+      "day": 20,
+      "recurring": "yearly",
+      "next_date": "2027-05-20",
+      "note": "2011 年 5 月 20 日结婚；5 月 20 日也是家里的浪漫日子。"
+    }
+  ],
+  "quick_prompts": [
+    {
+      "label": "明天要带伞吗？",
+      "prompt": "明天石家庄天气怎么样？要不要带伞？",
+      "hint": "天气与出行",
+      "icon": "umbrella",
+      "member_id": "dad"
+    },
+    {
+      "label": "爷爷的降压药怎么吃？",
+      "prompt": "爷爷的降压药怎么吃？",
+      "hint": "用药与健康",
+      "icon": "pill",
+      "member_id": "grandpa"
+    },
+    {
+      "label": "这个月还有哪些账单？",
+      "prompt": "这个月还有哪些账单要交？",
+      "hint": "账单与缴费",
+      "icon": "receipt",
+      "member_id": "dad"
+    },
+    {
+      "label": "寒假旅行怎么安排？",
+      "prompt": "寒假旅行去哪里？一共几天？预算多少？",
+      "hint": "旅行计划",
+      "icon": "sparkles",
+      "member_id": "dad"
+    },
+    {
+      "label": "番茄牛腩怎么做？",
+      "prompt": "番茄牛腩怎么做？爸爸能吃吗？",
+      "hint": "家常菜谱",
+      "icon": "book",
+      "member_id": "mom"
+    },
+    {
+      "label": "给妈妈发提醒邮件",
+      "prompt": "给妈妈发一封邮件，提醒她周三 17:10 送小雨去博雅琴行上钢琴课。",
+      "hint": "邮件通知",
+      "icon": "mail",
+      "member_id": "mom"
+    }
+  ],
+  "today_weather_fallback": {
+    "city": "石家庄",
+    "condition": "晴",
+    "temp_low": -3,
+    "temp_high": 6,
+    "advice": "早晚温差大，出门加一件外套",
+    "icon": "sunny"
+  }
+}

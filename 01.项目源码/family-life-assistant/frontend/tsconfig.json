@@ -1,0 +1,4 @@
+{
+  // Nuxt 会在 .nuxt/ 下生成完整 tsconfig，供编辑器与 `nuxt typecheck` 使用
+  "extends": "./.nuxt/tsconfig.json"
+}

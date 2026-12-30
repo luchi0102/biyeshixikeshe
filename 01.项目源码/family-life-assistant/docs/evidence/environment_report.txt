@@ -1,0 +1,147 @@
+拾光家 · 运行环境巡检报告
+==================================================================
+生成时间：2026-12-29T09:11:03.772447+08:00
+Python：3.11.2 (tags/v3.11.2:878ead1, Feb  7 2023, 16:38:35) [MSC v.1934 64 bit (AMD64)]
+平台：Windows-10-10.0.26200-SP0
+
+【一、关键依赖版本】
+  langchain                      1.7.1
+  langchain-core                 1.9.6
+  langchain-openai               1.8.11
+  langchain-community            0.4.2
+  langchain-postgres             0.0.19
+  langchain-huggingface          1.3.0
+  langchain-classic              1.1.0
+  langgraph                      1.3.6
+  langgraph-checkpoint-postgres  3.3.0
+  langmem                        0.0.30
+  fastmcp                        4.2.11
+  sentence-transformers          6.3.0
+  torch                          2.14.0+cu126
+  psycopg                        3.3.11
+  pgvector                       0.3.6
+  fastapi                        0.168.4
+  uvicorn                        0.58.0
+  pydantic                       2.14.4
+  pydantic-settings              2.16.4
+  python-dotenv                  1.2.4
+  httpx                          0.27.0
+  playwright                     1.66.1
+  pytest                         8.2.2
+
+【二、配置快照（已脱敏）】
+  mode                       scripted
+  model                      scripted-family-assistant
+  llm_ready                  True
+  base_url_configured        True
+  api_key_configured         False
+  enable_search              True
+  embedding_model            BAAI/bge-base-zh-v1.5
+  reranker_model             BAAI/bge-reranker-v2-m3
+  coarse_k                   20
+  top_n                      5
+  email_mode                 dry_run
+  weather_mode               auto
+  checkpointer_backend       postgres
+  long_term_backend          postgres
+  DATABASE_URL               postgresql://postgres@127.0.0.1:55432/family_assistant
+  embedding_path             C:\Users\du\Desktop\毕业实习项目实训成果物-学号姓名\.runtime\models\bge-base-zh-v1.5
+  reranker_path              C:\Users\du\Desktop\毕业实习项目实训成果物-学号姓名\.runtime\models\bge-reranker-v2-m3
+  api_key_configured         False
+
+【三、数据文件与切分】
+  手册：C:\Users\du\Desktop\毕业实习项目实训成果物-学号姓名\01.项目源码\family-life-assistant\data\family_handbook.md
+  源文件字符数：17786，汉字数：10889
+  章/节/切片：12 / 28 / 80
+  chunk_size=300，chunk_overlap=100
+  separators=['\n\n', '\n', '。', '！', '？', '；', '，', ' ', '']
+  family_members.json：True；home_config.json：True
+
+【四、PostgreSQL + pgvector】
+{
+  "connected": true,
+  "kind": "postgresql",
+  "vector_extension": "1.0.0",
+  "chunk_count": 80,
+  "memory_count": 11,
+  "checkpoint_threads": 7,
+  "metadata_type": "jsonb"
+}
+
+【五、表结构与索引】
+  checkpoint_blobs（62 行）
+    - thread_id: text / text NOT NULL
+    - checkpoint_ns: text / text NOT NULL
+    - channel: text / text NOT NULL
+    - version: text / text NOT NULL
+    - type: text / text NOT NULL
+    - blob: bytea / bytea NULL
+    idx checkpoint_blobs_pkey: CREATE UNIQUE INDEX checkpoint_blobs_pkey ON public.checkpoint_blobs USING btree (thread_id, checkpoint_ns, channel, version)
+    idx checkpoint_blobs_thread_id_idx: CREATE INDEX checkpoint_blobs_thread_id_idx ON public.checkpoint_blobs USING btree (thread_id)
+  checkpoint_migrations（10 行）
+    - v: integer / int4 NOT NULL
+    idx checkpoint_migrations_pkey: CREATE UNIQUE INDEX checkpoint_migrations_pkey ON public.checkpoint_migrations USING btree (v)
+  checkpoint_writes（62 行）
+    - thread_id: text / text NOT NULL
+    - checkpoint_ns: text / text NOT NULL
+    - checkpoint_id: text / text NOT NULL
+    - task_id: text / text NOT NULL
+    - idx: integer / int4 NOT NULL
+    - channel: text / text NOT NULL
+    - type: text / text NULL
+    - blob: bytea / bytea NOT NULL
+    - task_path: text / text NOT NULL
+    idx checkpoint_writes_pkey: CREATE UNIQUE INDEX checkpoint_writes_pkey ON public.checkpoint_writes USING btree (thread_id, checkpoint_ns, checkpoint_id, task_id, idx)
+    idx checkpoint_writes_thread_id_idx: CREATE INDEX checkpoint_writes_thread_id_idx ON public.checkpoint_writes USING btree (thread_id)
+  checkpoints（46 行）
+    - thread_id: text / text NOT NULL
+    - checkpoint_ns: text / text NOT NULL
+    - checkpoint_id: text / text NOT NULL
+    - parent_checkpoint_id: text / text NULL
+    - type: text / text NULL
+    - checkpoint: jsonb / jsonb NOT NULL
+    - metadata: jsonb / jsonb NOT NULL
+    idx checkpoints_pkey: CREATE UNIQUE INDEX checkpoints_pkey ON public.checkpoints USING btree (thread_id, checkpoint_ns, checkpoint_id)
+    idx checkpoints_thread_id_idx: CREATE INDEX checkpoints_thread_id_idx ON public.checkpoints USING btree (thread_id)
+  family_handbook_chunks（80 行）
+    - langchain_id: uuid / uuid NOT NULL
+    - content: text / text NOT NULL
+    - embedding: USER-DEFINED / vector NOT NULL
+    - langchain_metadata: jsonb / jsonb NULL
+    idx family_handbook_chunks_embedding_hnsw: CREATE INDEX family_handbook_chunks_embedding_hnsw ON public.family_handbook_chunks USING hnsw (embedding vector_cosine_ops)
+    idx family_handbook_chunks_pkey: CREATE UNIQUE INDEX family_handbook_chunks_pkey ON public.family_handbook_chunks USING btree (langchain_id)
+  store（11 行）
+    - prefix: text / text NOT NULL
+    - key: text / text NOT NULL
+    - value: jsonb / jsonb NOT NULL
+    - created_at: timestamp with time zone / timestamptz NULL
+    - updated_at: timestamp with time zone / timestamptz NULL
+    - expires_at: timestamp with time zone / timestamptz NULL
+    - ttl_minutes: integer / int4 NULL
+    idx idx_store_expires_at: CREATE INDEX idx_store_expires_at ON public.store USING btree (expires_at) WHERE (expires_at IS NOT NULL)
+    idx store_pkey: CREATE UNIQUE INDEX store_pkey ON public.store USING btree (prefix, key)
+    idx store_prefix_idx: CREATE INDEX store_prefix_idx ON public.store USING btree (prefix text_pattern_ops)
+  store_migrations（4 行）
+    - v: integer / int4 NOT NULL
+    idx store_migrations_pkey: CREATE UNIQUE INDEX store_migrations_pkey ON public.store_migrations USING btree (v)
+  store_vectors（11 行）
+    - prefix: text / text NOT NULL
+    - key: text / text NOT NULL
+    - field_name: text / text NOT NULL
+    - embedding: USER-DEFINED / vector NULL
+    - created_at: timestamp with time zone / timestamptz NULL
+    - updated_at: timestamp with time zone / timestamptz NULL
+    idx store_vectors_embedding_idx: CREATE INDEX store_vectors_embedding_idx ON public.store_vectors USING hnsw (embedding vector_cosine_ops)
+    idx store_vectors_pkey: CREATE UNIQUE INDEX store_vectors_pkey ON public.store_vectors USING btree (prefix, key, field_name)
+  vector_migrations（3 行）
+    - v: integer / int4 NOT NULL
+    idx vector_migrations_pkey: CREATE UNIQUE INDEX vector_migrations_pkey ON public.vector_migrations USING btree (v)
+
+【六、可用性判断】
+  数据库连接：OK
+  向量扩展：1.0.0
+  向量切片：80；长期画像：11；会话 thread：7
+  langchain_metadata 类型：jsonb
+  当前模型模式：scripted（离线演示，不调用远端模型）
+
+说明：本报告由 backend/scripts/check_environment.py 自动生成；不包含 API Key / SMTP 授权码。

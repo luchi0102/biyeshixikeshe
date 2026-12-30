@@ -1,0 +1,23 @@
+09:55:14 | INFO    | app.persistence | checkpointer=PostgresSaver（thread_id 隔离；重启后保留完整对话）
+09:55:14 | INFO    | app.persistence | long-term store=PostgresStore + langmem（namespace=family_profiles）
+INFO:     Started server process [30508]
+INFO:     Waiting for application startup.
+09:55:14 | INFO    | app.api | 拾光家后端启动：mode=scripted model=scripted-family-assistant db=online
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+09:55:15 | INFO    | app.rag.embeddings | 加载向量模型：C:\Users\du\AppData\Local\Temp\shiguang-runtime\models\bge-base-zh-v1.5（device=cpu）
+09:55:27 | INFO    | datasets | TensorFlow version 2.21.0 available.
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 38008.49it/s]
+09:55:27 | INFO    | app.rag.embeddings | 向量模型加载完成
+09:55:27 | INFO    | app.rag.vector_store | 连接 pgvector 向量表：family_handbook_chunks
+09:55:28 | INFO    | app.rag.reranker | 加载重排序模型：C:\Users\du\AppData\Local\Temp\shiguang-runtime\models\bge-reranker-v2-m3（device=cuda）
+Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]Loading weights:   4%|▍         | 16/393 [00:00<00:02, 152.21it/s]Loading weights:   8%|▊         | 32/393 [00:00<00:03, 106.53it/s]Loading weights:  11%|█         | 44/393 [00:00<00:03, 110.92it/s]Loading weights:  15%|█▌        | 60/393 [00:00<00:02, 122.45it/s]Loading weights:  19%|█▉        | 74/393 [00:00<00:02, 120.43it/s]Loading weights:  22%|██▏       | 87/393 [00:00<00:02, 111.78it/s]Loading weights: 100%|██████████| 393/393 [00:00<00:00, 509.69it/s]
+09:55:32 | INFO    | app.rag.reranker | 重排序模型加载完成
+09:55:32 | INFO    | app.agent.runtime | chat 完成：member=grandpa thread=probe3-2d5d7e latency=17625ms tools=['search_family_handbook'] sources=5 mode=scripted
+09:55:33 | INFO    | app.agent.runtime | chat 完成：member=grandpa thread=probe3-2c566d latency=63ms tools=['search_memory'] sources=0 mode=scripted
+09:55:33 | INFO    | app.agent.runtime | chat 完成：member=grandma thread=probe3-b962d7 latency=55ms tools=['search_memory'] sources=0 mode=scripted
+09:55:33 | INFO    | app.agent.runtime | chat 完成：member=dad thread=probe3-751195 latency=50ms tools=['search_memory'] sources=0 mode=scripted
+09:55:33 | INFO    | app.agent.runtime | chat 完成：member=dad thread=probe3-6f28e2 latency=51ms tools=['search_memory'] sources=0 mode=scripted
+09:55:33 | INFO    | app.agent.runtime | chat 完成：member=mom thread=probe3-9d6287 latency=54ms tools=['search_memory'] sources=0 mode=scripted
+09:55:33 | INFO    | app.agent.runtime | chat 完成：member=grandma thread=probe3-15f849 latency=56ms tools=['search_memory'] sources=0 mode=scripted
+09:55:33 | INFO    | app.agent.runtime | chat 完成：member=dad thread=probe3-1061f9 latency=56ms tools=['search_memory'] sources=0 mode=scripted

@@ -1,0 +1,15 @@
+﻿# secrets / local runtime
+.env
+.env.local
+**/models/
+**/node_modules/
+**/.nuxt/
+**/.output/
+**/.preview/
+**/__pycache__/
+**/*.pyc
+**/.pytest_cache/
+.runtime/
+*.part
+*.chunks
+

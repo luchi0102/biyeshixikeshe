@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>拾光家 · 五层系统架构</title>
+<link rel="stylesheet" href="theme.css">
+<style>
+  /* ---- page-specific ------------------------------------------------ */
+  .intro-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 15px 0 10px;
+    font-size: 10.5px;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+  }
+  .intro-row .left { display: flex; align-items: center; gap: 9px; }
+  .intro-row .left .bar { width: 3px; height: 12px; border-radius: 2px; background: var(--terra); }
+  .intro-row .left b { color: var(--forest); font-weight: 600; letter-spacing: 0.08em; }
+  .legend { display: flex; align-items: center; gap: 16px; }
+  .legend .lg { display: flex; align-items: center; gap: 6px; }
+  .legend .lg svg { display: block; }
+  .legend .lg.down { color: var(--terra-deep); }
+  .legend .lg.up { color: var(--forest); }
+
+  /* layer shell */
+  .layer {
+    display: flex;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+  }
+  .rail {
+    width: 152px;
+    flex-shrink: 0;
+    padding: 14px 14px 13px 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    border-right: 1px solid var(--line);
+    background: linear-gradient(160deg, #EEF4EC 0%, #E7F0E5 100%);
+    position: relative;
+  }
+  .rail::after {
+    content: "";
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--sage-deep);
+    opacity: .55;
+  }
+  .rail .r-top { display: flex; align-items: baseline; gap: 6px; }
+  .rail .r-no {
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: 19px;
+    color: var(--terra);
+    line-height: 1;
+  }
+  .rail .r-en {
+    font-family: var(--mono);
+    font-size: 7.6px;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .rail .r-name {
+    font-family: var(--serif);
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: 0.06em;
+    line-height: 1.3;
+    margin-top: 3px;
+  }
+  .rail .r-sub { font-size: 10px; color: var(--muted); letter-spacing: 0.03em; margin-top: 1px; }
+  .rail.warm { background: linear-gradient(160deg, #F8F0E3 0%, #F4EBDD 100%); }
+  .rail.warm::after { background: var(--gold); opacity: .8; }
+  .rail.warm .r-no { color: var(--gold-deep); }
+  .rail.gold { background: linear-gradient(160deg, #FAF2E0 0%, #F6ECD4 100%); }
+  .rail.gold::after { background: var(--gold); }
+  .rail.gold .r-no { color: var(--gold-deep); }
+  .rail.deep { background: linear-gradient(155deg, #28473D 0%, #1C342C 100%); border-right-color: rgba(255,252,246,.08); }
+  .rail.deep::after { background: var(--gold); opacity: .95; }
+  .rail.deep .r-no { color: var(--gold); }
+  .rail.deep .r-name { color: var(--cream); }
+  .rail.deep .r-sub { color: rgba(247,242,232,.62); }
+  .rail.deep .r-en { color: rgba(247,242,232,.55); }
+
+  .layer-body { flex: 1; min-width: 0; padding: 13px 17px 13px 18px; }
+
+  /* layer 1 */
+  .l1-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+  .l1-id { display: flex; align-items: baseline; gap: 9px; }
+  .l1-id .nm { font-family: var(--serif); font-size: 15px; font-weight: 700; color: var(--ink); letter-spacing: .02em; }
+  .l1-id .ds { font-size: 10.5px; color: var(--muted); }
+  .pages { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; }
+  .page {
+    background: linear-gradient(180deg, #F8FAF5 0%, #F1F6EF 100%);
+    border: 1px solid rgba(33,60,51,.11);
+    border-radius: 11px;
+    padding: 7px 10px 8px;
+  }
+  .page .pg-top { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; }
+  .page .pg-name { font-size: 13px; font-weight: 600; color: var(--forest); letter-spacing: .01em; white-space: nowrap; }
+  .page .pg-route { font-family: var(--mono); font-size: 9px; color: var(--terra-deep); letter-spacing: .01em; white-space: nowrap; }
+  .page .pg-desc { font-size: 10px; color: var(--muted); margin-top: 2px; line-height: 1.45; white-space: nowrap; }
+
+  /* layer 2 */
+  .l2 { display: flex; align-items: center; gap: 16px; }
+  .l2-id { width: 170px; flex-shrink: 0; }
+  .l2-id .nm { font-family: var(--serif); font-size: 16px; font-weight: 700; color: var(--ink); letter-spacing: .02em; }
+  .l2-id .ds { font-size: 10px; color: var(--muted); margin-top: 2px; }
+  .l2-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+  .routes { display: flex; flex-wrap: wrap; gap: 5px 6px; }
+  .route {
+    display: inline-flex; align-items: baseline; gap: 5px;
+    padding: 2px 7px 2px 6px;
+    border-radius: 6px;
+    background: var(--paper-warm);
+    border: 1px solid var(--line-soft);
+    font-family: var(--mono);
+    font-size: 10px;
+    line-height: 1.55;
+    color: var(--forest);
+    white-space: nowrap;
+  }
+  .route .m { font-size: 8px; font-weight: 700; letter-spacing: .08em; color: var(--terra-deep); }
+  .guards { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 14px; font-size: 10px; color: var(--muted); line-height: 1.5; }
+  .guards .g { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+  .guards .g::before { content: ""; width: 4px; height: 4px; border-radius: 50%; background: var(--sage-deep); }
+  .guards .g b { color: var(--forest); font-weight: 600; }
+
+  /* layer 3 */
+  .l3-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .l3-title { display: flex; align-items: baseline; gap: 8px; }
+  .l3-title .nm { font-family: var(--serif); font-size: 16px; font-weight: 700; color: var(--ink); letter-spacing: .01em; }
+  .l3-title .ds { font-size: 10.5px; color: var(--muted); }
+  .l3-badges { margin-left: auto; display: flex; gap: 5px; }
+  .l3-grid { display: grid; grid-template-columns: 1.16fr 1.16fr 0.95fr 1.16fr; gap: 8px; }
+  .l3-cell {
+    background: linear-gradient(180deg, #F8FAF5 0%, #F1F6EF 100%);
+    border: 1px solid rgba(33,60,51,.11);
+    border-radius: 11px;
+    padding: 7px 10px 7px;
+  }
+  .l3-cell .k { font-family: var(--mono); font-size: 8px; font-weight: 700; letter-spacing: .12em; color: var(--terra-deep); text-transform: uppercase; }
+  .l3-cell .t { font-size: 12.5px; font-weight: 600; color: var(--forest); margin-top: 2px; line-height: 1.4; white-space: nowrap; }
+  .l3-cell .d { font-size: 10px; color: var(--muted); margin-top: 1px; line-height: 1.45; white-space: nowrap; }
+  .l3-cell .code-inline { font-family: var(--mono); font-size: 10.5px; font-weight: 500; color: var(--forest); }
+  .l3-cell.hl { background: linear-gradient(180deg, #FCF6E8 0%, #FAF1DE 100%); border-color: rgba(168,117,42,.24); }
+  .l3-cell.hl .k { color: var(--gold-deep); }
+
+  /* layer 4 */
+  .cap-row { display: flex; gap: 10px; align-items: stretch; }
+  .cap {
+    background: linear-gradient(180deg, #FAF8F2 0%, #F6F3EB 100%);
+    border: 1px solid var(--line-soft);
+    border-radius: 12px;
+    padding: 9px 12px 9px;
+    position: relative;
+  }
+  .cap-rag { width: 534px; flex-shrink: 0; }
+  .cap-mem { flex: 1; min-width: 0; }
+  .cap-head { display: flex; align-items: baseline; gap: 7px; margin-bottom: 5px; }
+  .cap-head .k { font-family: var(--mono); font-size: 8.5px; font-weight: 700; letter-spacing: .12em; color: var(--terra-deep); }
+  .cap-head .t { font-family: var(--serif); font-size: 14px; font-weight: 700; color: var(--ink); letter-spacing: .02em; }
+  .cap-head .s { font-size: 10px; color: var(--muted); }
+  .cap-rag .chain { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 5px; font-size: 11px; line-height: 1.45; color: var(--muted); }
+  .kw {
+    display: inline-flex; align-items: center;
+    padding: 1.5px 6px;
+    border-radius: 5px;
+    background: var(--paper);
+    border: 1px solid rgba(33,60,51,.13);
+    font-family: var(--mono);
+    font-size: 9.8px;
+    font-weight: 500;
+    color: var(--forest);
+    white-space: nowrap;
+    line-height: 1.55;
+  }
+  .kw.terra { background: var(--terra-soft); border-color: rgba(216,111,69,.25); color: var(--terra-deep); }
+  .kw.gold { background: var(--gold-soft); border-color: rgba(168,117,42,.26); color: #84591E; }
+  .chain .ar { color: var(--terra); font-family: var(--mono); font-size: 11px; line-height: 1; }
+  .cap-rag .note { font-size: 10.5px; color: var(--muted); margin-top: 5px; line-height: 1.5; white-space: nowrap; }
+  .cap-rag .note b { color: var(--forest); font-weight: 600; }
+  .cap-rag .note .sep { color: var(--line-strong); margin: 0 5px; }
+  .mem-line { display: flex; align-items: baseline; gap: 6px; font-size: 10.5px; line-height: 1.55; color: var(--muted); margin-top: 2px; white-space: nowrap; }
+  .mem-line .lb { flex-shrink: 0; width: 30px; font-size: 9px; font-weight: 600; letter-spacing: .06em; color: var(--forest); background: var(--sage-tint); border-radius: 4px; padding: 0 4px; text-align: center; }
+  .mem-line .mono { font-size: 10px; color: var(--forest); }
+  .mem-line .d { font-size: 9.8px; color: var(--muted); }
+
+  .cap-tools { margin-top: 8px; display: flex; align-items: flex-start; gap: 12px; padding: 8px 12px 9px; }
+  .cap-tools .th { flex-shrink: 0; width: 152px; padding-top: 1px; }
+  .cap-tools .th .k { font-family: var(--mono); font-size: 8.5px; font-weight: 700; letter-spacing: .12em; color: var(--terra-deep); display: block; }
+  .cap-tools .th .t { font-family: var(--serif); font-size: 14px; font-weight: 700; color: var(--ink); margin-top: 2px; display: block; }
+  .cap-tools .th .s { font-size: 9.5px; color: var(--muted); margin-top: 1px; display: block; }
+  .toolbelt { display: flex; flex-wrap: wrap; gap: 4px 5px; flex: 1; min-width: 0; }
+  .toolbelt .tool {
+    font-family: var(--mono); font-size: 9.8px; font-weight: 500; color: var(--forest);
+    background: var(--paper); border: 1px solid rgba(33,60,51,.13);
+    border-radius: 5px; padding: 1.5px 5px; line-height: 1.55; white-space: nowrap;
+  }
+
+  /* layer 5 */
+  .infra { display: grid; grid-template-columns: 1.22fr 1.2fr 0.95fr 0.9fr 1.02fr; gap: 7px; }
+  .infra-cell { background: linear-gradient(180deg, #F8FAF5 0%, #F1F6EF 100%); border: 1px solid rgba(33,60,51,.11); border-radius: 11px; padding: 7px 9px 8px; min-width: 0; }
+  .infra-cell .k { font-family: var(--mono); font-size: 7.8px; font-weight: 700; letter-spacing: .12em; color: var(--muted); }
+  .infra-cell .t { font-size: 12px; font-weight: 600; color: var(--forest); line-height: 1.35; margin-top: 2px; white-space: nowrap; }
+  .infra-cell .d { font-size: 9.7px; color: var(--muted); line-height: 1.45; margin-top: 2px; }
+  .infra-cell .d .m { font-family: var(--mono); font-size: 9px; color: var(--forest); }
+
+  /* connectors between layers */
+  .wire-row {
+    display: flex; align-items: center; gap: 10px;
+    height: 26px; padding: 0 14px;
+    font-size: 9.5px; color: var(--muted);
+  }
+  .wr-ar { display: inline-flex; align-items: center; gap: 4px; font-weight: 600; font-size: 9.5px; letter-spacing: .03em; white-space: nowrap; }
+  .wr-ar.down { color: var(--terra-deep); }
+  .wr-ar.up { color: var(--forest); }
+  .wr-ar svg { display: block; }
+  .wire-row .wr-rule { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--line) 18%, var(--line) 82%, transparent); opacity: .9; }
+  .wire-row .wr-label { font-family: var(--mono); font-size: 9.2px; letter-spacing: .02em; color: var(--muted); white-space: nowrap; }
+
+  /* journey strip */
+  .journey {
+    margin-top: 12px;
+    display: flex; align-items: center; gap: 12px;
+    background: var(--forest);
+    color: var(--cream);
+    border-radius: 13px;
+    padding: 9px 15px 9px 14px;
+    position: relative;
+    overflow: hidden;
+  }
+  .journey::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--gold); }
+  .journey .jlabel { flex-shrink: 0; font-family: var(--serif); font-size: 12px; font-weight: 700; letter-spacing: .05em; color: var(--gold); }
+  .journey .jtext { font-size: 10.5px; line-height: 1.5; color: rgba(247,242,232,.9); letter-spacing: .01em; }
+  .journey .jtext .m { font-family: var(--mono); font-size: 9.8px; color: #F6E7C8; }
+  .journey .jtext .a { color: var(--gold); margin: 0 3px; }
+</style>
+</head>
+<body>
+<div class="canvas" id="arc-canvas">
+
+  <header class="masthead">
+    <div class="mast-main">
+      <div class="eyebrow">
+        <span class="no">FIG. 01</span><span class="rule"></span>
+        <span>System Architecture</span><span class="cn">系统总体架构</span>
+      </div>
+      <h1>五层系统架构</h1>
+      <p class="lede">从 Nuxt 4 展示层到数据与模型基础设施：一条家庭提问，如何被<strong>接住、理解、完成</strong>，再把答案稳稳送回去。</p>
+    </div>
+    <div class="mast-side">
+      <div class="brand">
+        <svg width="42" height="42" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+          <path d="M5.5 22.5 22 8l16.5 14.5" stroke="#213C33" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M10.3 20.6v13.2a2 2 0 0 0 2 2h19.4a2 2 0 0 0 2-2V20.6" stroke="#213C33" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="30.6" cy="13.4" r="3.9" fill="#D86F45"/>
+          <rect x="19.4" y="24.2" width="5.4" height="7" rx="1.2" fill="#E7B15F" stroke="#213C33" stroke-width="1.6"/>
+        </svg>
+        <div>
+          <span class="brand-cn">拾光家</span>
+          <span class="brand-en">SHIGUANG HOME</span>
+        </div>
+      </div>
+      <div class="plate-meta"><span>系统设计图版</span><span class="sep"></span><b>01 / 05</b></div>
+    </div>
+  </header>
+
+  <div class="intro-row">
+    <div class="left"><span class="bar"></span><span>读图方式</span><b>自顶向下</b><span>· 五层分工，逐层委派；箭头表示调用与回传方向</span></div>
+    <div class="legend">
+      <span class="lg down">
+        <svg width="26" height="8" viewBox="0 0 26 8" fill="none"><path d="M1 4h21M18 1l4 3-4 3" stroke="#D86F45" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        请求 / 调用下行
+      </span>
+      <span class="lg up">
+        <svg width="26" height="8" viewBox="0 0 26 8" fill="none"><path d="M25 4H4M8 1 4 4l4 3" stroke="#213C33" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        响应 / 数据上行
+      </span>
+    </div>
+  </div>
+
+  <div class="stack">
+
+    <!-- ============ 01 展示层 ============ -->
+    <section class="layer" id="layer-ui">
+      <div class="rail">
+        <div class="r-top"><span class="r-no">01</span><span class="r-en">PRESENTATION</span></div>
+        <div class="r-name">展示层</div>
+        <div class="r-sub">Nuxt 4 · SSR</div>
+      </div>
+      <div class="layer-body">
+        <div class="l1-top">
+          <div class="l1-id">
+            <span class="nm">Nuxt 4 SSR</span>
+            <span class="ds">Vue 3 页面路由 · 服务端渲染 · 统一 API 客户端 · 离线演示提示</span>
+          </div>
+          <span class="pill sage">浏览器 <span style="opacity:.6">⇄</span> 服务端渲染</span>
+        </div>
+        <div class="pages">
+          <div class="page">
+            <div class="pg-top"><span class="pg-name">家庭首页</span><span class="pg-route">/</span></div>
+            <div class="pg-desc">今日安排 · 待办缴费 · 快捷提问</div>
+          </div>
+          <div class="page">
+            <div class="pg-top"><span class="pg-name">智能助手</span><span class="pg-route">/assistant</span></div>
+            <div class="pg-desc">成员切换 · 对话 · 工具轨迹 · 引用</div>
+          </div>
+          <div class="page">
+            <div class="pg-top"><span class="pg-name">家庭资料库</span><span class="pg-route">/library</span></div>
+            <div class="pg-desc">RAG 问答 · 20 粗召回 · Top5 精排</div>
+          </div>
+          <div class="page">
+            <div class="pg-top"><span class="pg-name">记忆中心</span><span class="pg-route">/memory</span></div>
+            <div class="pg-desc">三层边界 · 成员画像 · 短期记录</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="wire-row">
+      <span class="wr-ar down"><svg width="10" height="16" viewBox="0 0 10 16" fill="none"><path d="M5 1v12M1 9l4 5 4-5" stroke="#D86F45" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>请求</span>
+      <span class="wr-rule"></span>
+      <span class="wr-label">HTTP / JSON · REST 契约 · CORS 白名单 · NUXT_PUBLIC_API_BASE</span>
+      <span class="wr-rule"></span>
+      <span class="wr-ar up"><svg width="10" height="16" viewBox="0 0 10 16" fill="none"><path d="M5 15V3M1 7l4-5 4 5" stroke="#213C33" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>响应</span>
+    </div>
+
+    <!-- ============ 02 接口层 ============ -->
+    <section class="layer" id="layer-api">
+      <div class="rail warm">
+        <div class="r-top"><span class="r-no">02</span><span class="r-en">API LAYER</span></div>
+        <div class="r-name">接口层</div>
+        <div class="r-sub">FastAPI · REST</div>
+      </div>
+      <div class="layer-body">
+        <div class="l2">
+          <div class="l2-id">
+            <div class="nm">FastAPI</div>
+            <div class="ds">HTTP :8000 · JSON · 统一错误结构</div>
+          </div>
+          <div class="l2-main">
+            <div class="routes">
+              <span class="route"><span class="m">POST</span> /api/chat</span>
+              <span class="route"><span class="m">POST</span> /api/rag/ask</span>
+              <span class="route"><span class="m">GET</span> /api/memory/{member_id}</span>
+              <span class="route"><span class="m">GET</span> /api/home · /api/tools · /api/health</span>
+              <span class="route"><span class="m">GET</span> /api/chat/history</span>
+            </div>
+            <div class="guards">
+              <span class="g"><b>CORS 白名单</b> localhost:3000 / 127.0.0.1:3000</span>
+              <span class="g"><b>Pydantic 入参校验</b> → 422</span>
+              <span class="g"><b>统一错误</b> 404 / 503</span>
+              <span class="g"><b>mode</b> openai ｜ scripted</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="wire-row">
+      <span class="wr-ar down"><svg width="10" height="16" viewBox="0 0 10 16" fill="none"><path d="M5 1v12M1 9l4 5 4-5" stroke="#D86F45" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>调用</span>
+      <span class="wr-rule"></span>
+      <span class="wr-label">agent.invoke() · message + member_id + thread_id · 注入 checkpointer 历史与成员画像</span>
+      <span class="wr-rule"></span>
+      <span class="wr-ar up"><svg width="10" height="16" viewBox="0 0 10 16" fill="none"><path d="M5 15V3M1 7l4-5 4 5" stroke="#213C33" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>回传</span>
+    </div>
+
+    <!-- ============ 03 智能体层 ============ -->
+    <section class="layer" id="layer-agent">
+      <div class="rail deep">
+        <div class="r-top"><span class="r-no">03</span><span class="r-en">AGENT CORE</span></div>
+        <div class="r-name">智能体层</div>
+        <div class="r-sub">LangChain 1.x · create_agent</div>
+      </div>
+      <div class="layer-body">
+        <div class="l3-head">
+          <div class="l3-title">
+            <span class="nm">create_agent</span>
+            <span class="ds">加载历史 → 注入成员画像与工具列表 → 进入 ReAct 循环</span>
+          </div>
+          <div class="l3-badges">
+            <span class="pill gold"><span class="dot"></span>最多 N 轮</span>
+            <span class="pill sage">模型节点 ⇄ 工具节点</span>
+          </div>
+        </div>
+        <div class="l3-grid">
+          <div class="l3-cell">
+            <div class="k">REACT LOOP</div>
+            <div class="t">模型节点 ⇄ 工具节点</div>
+            <div class="d">有 tool_calls 就执行并回填观察</div>
+          </div>
+          <div class="l3-cell">
+            <div class="k">TRACE</div>
+            <div class="t">ConsoleCallbackHandler</div>
+            <div class="d">全链路日志：模型 / 工具 / 轮次</div>
+          </div>
+          <div class="l3-cell">
+            <div class="k">TOOL DISPATCH</div>
+            <div class="t">工具调度</div>
+            <div class="d">9 个家庭事务工具 · 按需调用</div>
+          </div>
+          <div class="l3-cell hl">
+            <div class="k">RAG CHAIN</div>
+            <div class="t">LCEL 检索链</div>
+            <div class="d"><span class="code-inline">prompt | llm | StrOutputParser</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="wire-row">
+      <span class="wr-ar down"><svg width="10" height="16" viewBox="0 0 10 16" fill="none"><path d="M5 1v12M1 9l4 5 4-5" stroke="#D86F45" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>工具 / 检索</span>
+      <span class="wr-rule"></span>
+      <span class="wr-label">Tool Calling · search_family_handbook / manage_memory / search_memory / get_weather …</span>
+      <span class="wr-rule"></span>
+      <span class="wr-ar up"><svg width="10" height="16" viewBox="0 0 10 16" fill="none"><path d="M5 15V3M1 7l4-5 4 5" stroke="#213C33" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>观察结果</span>
+    </div>
+
+    <!-- ============ 04 能力层 ============ -->
+    <section class="layer" id="layer-cap">
+      <div class="rail gold">
+        <div class="r-top"><span class="r-no">04</span><span class="r-en">CAPABILITIES</span></div>
+        <div class="r-name">能力层</div>
+        <div class="r-sub">RAG · 记忆 · 工具</div>
+      </div>
+      <div class="layer-body">
+        <div class="cap-row">
+          <div class="cap cap-rag">
+            <div class="cap-head"><span class="k">4A · KNOWLEDGE</span><span class="t">RAG 检索增强</span><span class="s">家庭手册问答 · 先粗召回，再精排</span></div>
+            <div class="chain">
+              <span class="kw">家庭手册</span><span class="ar">→</span>
+              <span class="kw">TextLoader</span><span class="ar">→</span>
+              <span class="kw">Splitter (300, 100)</span><span class="ar">→</span>
+              <span class="kw">bge-base-zh-v1.5</span><span class="ar">→</span>
+              <span class="kw">PGVectorStore · k=20</span><span class="ar">→</span>
+              <span class="kw gold">CrossEncoder + BGE reranker · top_n=5</span>
+            </div>
+            <div class="note">
+              Prompt：<span class="kw terra">&lt;question&gt;</span> + <span class="kw terra">&lt;context&gt;</span> 标签包裹<span class="sep">/</span>防注入提示<span class="sep">/</span><b>LCEL 链</b> → 带引用回答，证据不足固定拒答
+            </div>
+          </div>
+          <div class="cap cap-mem">
+            <div class="cap-head"><span class="k">4B · MEMORY</span><span class="t">三层记忆</span><span class="s">短期 / 长期 / 互补</span></div>
+            <div class="mem-line"><span class="lb">短期</span><span class="mono">InMemorySaver / PostgresSaver</span><span class="d">· thread_id 隔离</span></div>
+            <div class="mem-line"><span class="lb">长期</span><span class="mono">PostgresStore + langmem</span><span class="d">· 按成员隔离</span></div>
+            <div class="mem-line"><span class="lb">工具</span><span class="mono">manage_memory / search_memory</span></div>
+          </div>
+        </div>
+        <div class="cap cap-tools">
+          <div class="th">
+            <span class="k">4C · TOOL BELT</span>
+            <span class="t">9 个家庭事务工具</span>
+            <span class="s">模型按需调用，不全部触发</span>
+          </div>
+          <div class="toolbelt">
+            <span class="tool">get_today</span>
+            <span class="tool">get_weather</span>
+            <span class="tool">send_reminder_email</span>
+            <span class="tool">get_family_member</span>
+            <span class="tool">get_member_email</span>
+            <span class="tool">get_upcoming_bills</span>
+            <span class="tool">search_family_handbook</span>
+            <span class="tool">manage_memory</span>
+            <span class="tool">search_memory</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="wire-row">
+      <span class="wr-ar down"><svg width="10" height="16" viewBox="0 0 10 16" fill="none"><path d="M5 1v12M1 9l4 5 4-5" stroke="#D86F45" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>读写 / 推理</span>
+      <span class="wr-rule"></span>
+      <span class="wr-label">SQL · 向量相似度检索 · 本地模型推理 · HTTPS 外部调用 · SMTP 邮件</span>
+      <span class="wr-rule"></span>
+      <span class="wr-ar up"><svg width="10" height="16" viewBox="0 0 10 16" fill="none"><path d="M5 15V3M1 7l4-5 4 5" stroke="#213C33" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>记录 / 数据</span>
+    </div>
+
+    <!-- ============ 05 基础设施层 ============ -->
+    <section class="layer" id="layer-infra">
+      <div class="rail">
+        <div class="r-top"><span class="r-no">05</span><span class="r-en">FOUNDATION</span></div>
+        <div class="r-name">基础设施层</div>
+        <div class="r-sub">数据 · 模型 · 外部服务</div>
+      </div>
+      <div class="layer-body">
+        <div class="infra">
+          <div class="infra-cell">
+            <div class="k">STORAGE</div>
+            <div class="t">PostgreSQL 19 + pgvector</div>
+            <div class="d"><span class="m">chunks</span> · <span class="m">checkpoints</span> · <span class="m">store</span> 表<br><span class="m">HNSW</span> 向量索引 · jsonb 元数据</div>
+          </div>
+          <div class="infra-cell">
+            <div class="k">LOCAL MODELS</div>
+            <div class="t">HuggingFace 本地模型</div>
+            <div class="d"><span class="m">bge-base-zh-v1.5</span> 向量化<br><span class="m">bge-reranker-v2-m3</span> 精排</div>
+          </div>
+          <div class="infra-cell">
+            <div class="k">LLM API</div>
+            <div class="t">DeepSeek / Qwen</div>
+            <div class="d">OpenAI 兼容接口 · 承载 ReAct 与 RAG 生成</div>
+          </div>
+          <div class="infra-cell">
+            <div class="k">MAIL</div>
+            <div class="t">QQ SMTP</div>
+            <div class="d">提醒邮件 · 默认 <span class="m">dry_run</span>，可切 <span class="m">smtp</span></div>
+          </div>
+          <div class="infra-cell">
+            <div class="k">EXTERNAL · OPTIONAL</div>
+            <div class="t">Open-Meteo / MCP</div>
+            <div class="d">天气查询 · 可扩展外部工具</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <div class="journey">
+    <span class="jlabel">一次提问的旅程</span>
+    <span class="jtext"><span class="m">/assistant</span> <span class="a">→</span> <span class="m">POST /api/chat</span> <span class="a">→</span> <span class="m">create_agent ⇄ tools</span> <span class="a">→</span> 检索 / 记忆 / 工具 <span class="a">→</span> PostgreSQL · LLM · SMTP <span class="a">→</span> <span class="m">answer + tool_calls + sources</span></span>
+  </div>
+
+  <footer class="colophon">
+    <div class="col-left"><span class="mark"></span><span>拾光家 · 基于 LangChain 与 RAG 的家庭生活小助手</span></div>
+    <div class="col-mid">把琐碎交给助手，把时间留给家人。</div>
+    <div class="col-right">SYSTEM BLUEPRINT · 01 / 05</div>
+  </footer>
+</div>
+</body>
+</html>

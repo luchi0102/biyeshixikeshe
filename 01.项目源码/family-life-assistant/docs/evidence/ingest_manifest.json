@@ -1,0 +1,32 @@
+{
+  "status": "skipped",
+  "chunk_count": 80,
+  "sections": 28,
+  "chapters": 12,
+  "source_chars": 17786,
+  "chinese_chars": 10889,
+  "table": "family_handbook_chunks",
+  "message": "向量表已有 80 条切片；为避免重复入库已跳过。如需重建，请显式运行 ingest_handbook.py --reset（会先清空旧向量）。",
+  "samples": [],
+  "source": "family_handbook.md",
+  "chunk_size": 300,
+  "chunk_overlap": 100,
+  "separators": [
+    "\n\n",
+    "\n",
+    "。",
+    "！",
+    "？",
+    "；",
+    "，",
+    " ",
+    ""
+  ],
+  "embedding_model": "BAAI/bge-base-zh-v1.5",
+  "reranker_model": "BAAI/bge-reranker-v2-m3",
+  "coarse_k": 20,
+  "top_n": 5,
+  "vector_dimension": 768,
+  "metadata_type": "jsonb",
+  "generated_at": "2026-12-30T09:54:47.926520+08:00"
+}

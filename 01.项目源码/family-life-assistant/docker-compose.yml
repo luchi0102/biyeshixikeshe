@@ -1,0 +1,26 @@
+# 拾光家 · PostgreSQL + pgvector
+# 启动：docker compose up -d
+# 停止：docker compose down        （保留数据卷）
+# 清空：docker compose down -v
+services:
+  postgres:
+    image: pgvector/pgvector:pg17
+    container_name: shiguang-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: family
+      POSTGRES_PASSWORD: family123
+      POSTGRES_DB: family_assistant
+      TZ: Asia/Shanghai
+    ports:
+      - "5432:5432"
+    volumes:
+      - shiguang_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U family -d family_assistant"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+volumes:
+  shiguang_pgdata:

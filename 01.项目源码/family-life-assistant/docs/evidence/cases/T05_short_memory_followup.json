@@ -1,0 +1,111 @@
+{
+  "thread_id": "evidence-weather-3127f4",
+  "turn1": {
+    "thread_id": "evidence-weather-3127f4",
+    "member_id": "dad",
+    "answer": "石家庄 · 12月30日（星期三）天气\n- 天气：阴，-4.5℃～4.3℃；降水概率 0%；微风（约 2 级）\n- 带伞建议：不需要带伞（明天阴，气温 -4.5℃～4.3℃，体感较舒适，适合安排日常出行。）\n- 晾晒建议：适合晒被子。\n- 数据来源：Open-Meteo 实时预报",
+    "tool_calls": [
+      {
+        "name": "get_weather",
+        "label": "天气查询",
+        "arguments": {
+          "city": "石家庄",
+          "date_offset": 1
+        },
+        "result": "石家庄 · 12月30日（星期三）天气\n- 天气：阴，-4.5℃～4.3℃；降水概率 0%；微风（约 2 级）\n- 带伞建议：不需要带伞（明天阴，气温 -4.5℃～4.3℃，体感较舒适，适合安排日常出行。）\n- 晾晒建议：适合晒被子。\n- 数据来源：Open-Meteo 实时预报",
+        "status": "success",
+        "duration_ms": 3009
+      }
+    ],
+    "sources": [],
+    "latency_ms": 3026,
+    "mode": "scripted",
+    "model": "scripted-family-assistant",
+    "injection_suspected": false
+  },
+  "turn2": {
+    "thread_id": "evidence-weather-3127f4",
+    "member_id": "dad",
+    "answer": "石家庄 · 12月31日（星期四）天气\n- 天气：阴，-6.1℃～0.6℃；降水概率 0%；微风（约 2 级）\n- 带伞建议：不需要带伞（后天阴，气温 -6.1℃～0.6℃，体感较舒适，适合安排日常出行。）\n- 晾晒建议：适合晒被子。\n- 数据来源：Open-Meteo 实时预报",
+    "tool_calls": [
+      {
+        "name": "get_weather",
+        "label": "天气查询",
+        "arguments": {
+          "city": "石家庄",
+          "date_offset": 2
+        },
+        "result": "石家庄 · 12月31日（星期四）天气\n- 天气：阴，-6.1℃～0.6℃；降水概率 0%；微风（约 2 级）\n- 带伞建议：不需要带伞（后天阴，气温 -6.1℃～0.6℃，体感较舒适，适合安排日常出行。）\n- 晾晒建议：适合晒被子。\n- 数据来源：Open-Meteo 实时预报",
+        "status": "success",
+        "duration_ms": 1451
+      }
+    ],
+    "sources": [],
+    "latency_ms": 1468,
+    "mode": "scripted",
+    "model": "scripted-family-assistant",
+    "injection_suspected": false
+  },
+  "history": {
+    "thread_id": "evidence-weather-3127f4",
+    "member_id": "dad",
+    "messages": [
+      {
+        "id": "lc_c8c46c5a-9eed-4a59-ab76-62d15c5c5f2f",
+        "role": "user",
+        "content": "明天石家庄天气怎么样？要不要带伞？",
+        "created_at": null
+      },
+      {
+        "id": "lc_run--01a2bf5a-666a-74eb-a43d-f77c6acf4868-0",
+        "role": "assistant",
+        "content": "石家庄 · 12月30日（星期三）天气\n- 天气：阴，-4.5℃～4.3℃；降水概率 0%；微风（约 2 级）\n- 带伞建议：不需要带伞（明天阴，气温 -4.5℃～4.3℃，体感较舒适，适合安排日常出行。）\n- 晾晒建议：适合晒被子。\n- 数据来源：Open-Meteo 实时预报",
+        "created_at": null,
+        "tool_calls": [
+          {
+            "name": "get_weather",
+            "label": "天气查询",
+            "arguments": {
+              "city": "石家庄",
+              "date_offset": 1
+            },
+            "result": "石家庄 · 12月30日（星期三）天气\n- 天气：阴，-4.5℃～4.3℃；降水概率 0%；微风（约 2 级）\n- 带伞建议：不需要带伞（明天阴，气温 -4.5℃～4.3℃，体感较舒适，适合安排日常出行。）\n- 晾晒建议：适合晒被子。\n- 数据来源：Open-Meteo 实时预报",
+            "status": "success",
+            "duration_ms": 0
+          }
+        ],
+        "sources": [],
+        "latency_ms": null,
+        "mode": "scripted"
+      },
+      {
+        "id": "lc_af218dc1-d9a8-4a28-829e-a99ab1619b42",
+        "role": "user",
+        "content": "那后天呢？",
+        "created_at": null
+      },
+      {
+        "id": "lc_run--01a2bf5a-6c3e-7199-a0d0-a9bb5a29d28e-0",
+        "role": "assistant",
+        "content": "石家庄 · 12月31日（星期四）天气\n- 天气：阴，-6.1℃～0.6℃；降水概率 0%；微风（约 2 级）\n- 带伞建议：不需要带伞（后天阴，气温 -6.1℃～0.6℃，体感较舒适，适合安排日常出行。）\n- 晾晒建议：适合晒被子。\n- 数据来源：Open-Meteo 实时预报",
+        "created_at": null,
+        "tool_calls": [
+          {
+            "name": "get_weather",
+            "label": "天气查询",
+            "arguments": {
+              "city": "石家庄",
+              "date_offset": 2
+            },
+            "result": "石家庄 · 12月31日（星期四）天气\n- 天气：阴，-6.1℃～0.6℃；降水概率 0%；微风（约 2 级）\n- 带伞建议：不需要带伞（后天阴，气温 -6.1℃～0.6℃，体感较舒适，适合安排日常出行。）\n- 晾晒建议：适合晒被子。\n- 数据来源：Open-Meteo 实时预报",
+            "status": "success",
+            "duration_ms": 0
+          }
+        ],
+        "sources": [],
+        "latency_ms": null,
+        "mode": "scripted"
+      }
+    ]
+  }
+}

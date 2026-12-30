@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>拾光家 · 三层记忆边界</title>
+<link rel="stylesheet" href="theme.css">
+<style>
+  /* ===== top write-flow =============================================== */
+  .wf { display: flex; align-items: stretch; margin-top: 1px; }
+  .wf-node {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 15px;
+    box-shadow: var(--shadow-card);
+    padding: 10px 13px;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .wf-node.turn { width: 214px; flex-shrink: 0; }
+  .wf-node.agent {
+    width: 184px; flex-shrink: 0;
+    background: linear-gradient(155deg, #29483D 0%, #1C342C 100%);
+    border: 1px solid #162A24;
+    color: var(--cream);
+    box-shadow: var(--shadow-float);
+    position: relative; overflow: hidden;
+  }
+  .wf-node.agent::before {
+    content: ""; position: absolute; inset: 0;
+    background: radial-gradient(160px 100px at 100% 0%, rgba(231,177,95,.22), transparent 70%);
+  }
+  .wf-node.agent > * { position: relative; }
+  .wf-k { font-family: var(--mono); font-size: 8px; font-weight: 700; letter-spacing: .14em; color: var(--terra-deep); }
+  .wf-node.agent .wf-k { color: var(--gold); }
+  .wf-t { font-family: var(--serif); font-size: 16.5px; font-weight: 700; line-height: 1.25; margin-top: 3px; color: var(--ink); letter-spacing: .01em; }
+  .wf-node.agent .wf-t { color: #FFFCF6; font-size: 17.5px; }
+  .wf-code { font-family: var(--mono); font-size: 9.2px; color: var(--forest); background: var(--sage-tint); border: 1px solid rgba(33,60,51,.10); border-radius: 5px; padding: 1px 5px; margin-top: 5px; align-self: flex-start; white-space: nowrap; }
+  .wf-d { font-size: 9.8px; line-height: 1.5; color: var(--muted); margin-top: 4px; }
+  .wf-node.agent .wf-d { color: rgba(247,242,232,.68); font-size: 9.6px; }
+  .wf-node.agent .wf-d .m { color: #F4DCAF; }
+  .wf > .flow-arrow { width: 25px; }
+
+  .wf-lanes { flex: 1; min-width: 0; margin-left: 31px; display: flex; flex-direction: column; gap: 8px; }
+  .wf-lane {
+    border-radius: 12px;
+    padding: 7px 11px 7px;
+    border: 1px solid var(--line);
+    flex: 1;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .wf-lane.short { background: linear-gradient(90deg, #F6FAF4 0%, #EFF6ED 100%); border-color: rgba(33,60,51,.16); }
+  .wf-lane.long { background: linear-gradient(90deg, #FDF8EE 0%, #FAF2E1 100%); border-color: rgba(168,117,42,.26); }
+  .wl-head { display: flex; align-items: center; gap: 5px; }
+  .wl-no {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 15px; height: 15px; border-radius: 50%;
+    font-family: var(--mono); font-size: 8px; font-weight: 700;
+    background: var(--forest); color: var(--cream);
+  }
+  .wf-lane.long .wl-no { background: var(--terra); color: #FFF9F2; }
+  .wl-k { font-family: var(--mono); font-size: 7.8px; font-weight: 700; letter-spacing: .13em; color: var(--muted); }
+  .wl-r { margin-left: auto; font-family: var(--mono); font-size: 8.4px; color: var(--forest); font-weight: 600; }
+  .wf-lane.long .wl-r { color: #855A20; }
+  .wl-line { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px; font-size: 10.3px; line-height: 1.45; color: var(--muted); margin-top: 2px; }
+  .wl-line b { color: var(--forest); font-weight: 600; }
+  .wl-line .m { font-family: var(--mono); font-size: 9.3px; color: var(--forest); font-weight: 500; }
+  .wl-line .ar { color: var(--terra); font-family: var(--mono); font-weight: 700; }
+
+  /* ===== compare columns ============================================== */
+  .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: stretch; }
+  .mem-col {
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: var(--paper);
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+    position: relative;
+  }
+  .mem-col.short { border-color: rgba(33,60,51,.22); }
+  .mem-col.long { border-color: rgba(168,117,42,.32); background: linear-gradient(180deg, #FFFCF6 0%, #FCF8EE 100%); }
+  .col-head {
+    padding: 11px 15px 11px;
+    position: relative;
+    overflow: hidden;
+  }
+  .mem-col.short .col-head {
+    background:
+      radial-gradient(circle at calc(100% - 28px) -34px, transparent 0 56px, rgba(255,252,246,.14) 57px 58px, transparent 59px),
+      radial-gradient(circle at calc(100% - 28px) -34px, transparent 0 82px, rgba(255,252,246,.08) 83px 84px, transparent 85px),
+      linear-gradient(140deg, #2A4B40 0%, #1E382F 100%);
+    color: var(--cream);
+  }
+  .mem-col.long .col-head {
+    background:
+      radial-gradient(circle at calc(100% - 28px) -34px, transparent 0 56px, rgba(255,252,246,.18) 57px 58px, transparent 59px),
+      radial-gradient(circle at calc(100% - 28px) -34px, transparent 0 82px, rgba(255,252,246,.10) 83px 84px, transparent 85px),
+      linear-gradient(140deg, #DE794F 0%, #C75F37 100%);
+    color: #FFF9F2;
+  }
+  .ch-top { display: flex; align-items: center; gap: 6px; position: relative; z-index: 1; }
+  .ch-no { font-family: var(--serif); font-size: 16px; font-weight: 700; color: var(--gold); line-height: 1; }
+  .mem-col.long .ch-no { color: #FFE4BD; }
+  .ch-k { font-family: var(--mono); font-size: 8.2px; font-weight: 700; letter-spacing: .15em; color: rgba(247,242,232,.72); }
+  .ch-badge {
+    margin-left: auto; font-family: var(--mono); font-size: 8.6px; font-weight: 600;
+    padding: 1px 7px; border-radius: 999px; white-space: nowrap;
+    background: rgba(255,252,246,.14); border: 1px solid rgba(255,252,246,.28); color: #FFFCF6;
+  }
+  .ch-title { font-family: var(--serif); font-size: 21px; font-weight: 700; color: #FFFCF6; letter-spacing: .02em; line-height: 1.25; margin-top: 5px; position: relative; z-index: 1; }
+  .ch-title .s { font-family: var(--sans); font-size: 10px; font-weight: 500; color: rgba(255,252,246,.68); margin-left: 7px; letter-spacing: .01em; }
+
+  .col-rows { padding: 6px 15px 10px; }
+  .crow { display: grid; grid-template-columns: 62px 1fr; column-gap: 9px; align-items: baseline; padding: 6px 0 5px; border-bottom: 1px dashed rgba(33,60,51,.11); }
+  .mem-col.long .crow { border-bottom-color: rgba(168,117,42,.18); }
+  .crow:last-of-type { border-bottom: none; }
+  .crow .rl { font-size: 8.8px; font-weight: 600; color: var(--muted); letter-spacing: .06em; white-space: nowrap; }
+  .crow .rv { font-size: 10.4px; line-height: 1.52; color: var(--forest); }
+  .crow .rv .m { font-family: var(--mono); font-size: 9.5px; font-weight: 500; color: var(--ink); }
+  .crow .rv .dim { color: var(--muted); font-size: 9.9px; }
+  .crow .rv .sep-dot { color: var(--muted-2); margin: 0 2px; }
+  .crow .rv b { font-weight: 600; }
+  .crow .rv .tag-inline { display: inline-block; font-family: var(--mono); font-size: 8.8px; border-radius: 4px; padding: 0 4px; background: var(--sage-tint); color: var(--forest); border: 1px solid rgba(33,60,51,.10); }
+  .mem-col.long .crow .rv .tag-inline { background: var(--gold-soft); border-color: rgba(168,117,42,.22); color: #855A20; }
+  .col-foot {
+    margin: 0 10px 10px; padding: 6px 9px;
+    border-radius: 9px; font-size: 9.4px; line-height: 1.45; display: flex; align-items: center; gap: 6px;
+    letter-spacing: .01em;
+  }
+  .mem-col.short .col-foot { background: var(--sage-tint); color: var(--forest); }
+  .mem-col.long .col-foot { background: var(--gold-soft); color: #6D4B19; }
+  .col-foot .fo-k { font-family: var(--mono); font-size: 8px; font-weight: 700; letter-spacing: .1em; opacity: .8; }
+  .col-foot .m { font-family: var(--mono); font-size: 8.9px; font-weight: 600; }
+
+  /* ===== complement ================================================== */
+  .comp {
+    display: flex; align-items: stretch; gap: 16px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    box-shadow: var(--shadow-card);
+    padding: 11px 13px 11px 14px;
+    position: relative;
+    overflow: hidden;
+  }
+  .comp::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--terra); }
+  .comp-lead { width: 222px; flex-shrink: 0; padding-left: 2px; display: flex; flex-direction: column; justify-content: center; }
+  .comp-lead .cl-top { display: flex; align-items: center; gap: 7px; }
+  .comp-num { font-family: var(--serif); font-size: 23px; font-weight: 700; color: var(--terra); line-height: 1; }
+  .comp-kicker { font-family: var(--mono); font-size: 8.1px; font-weight: 700; letter-spacing: .14em; color: var(--muted); }
+  .comp-title { font-family: var(--serif); font-size: 19px; font-weight: 700; color: var(--ink); letter-spacing: .02em; margin-top: 4px; line-height: 1.25; }
+  .comp-sub { font-size: 9.7px; color: var(--muted); margin-top: 3px; line-height: 1.5; }
+  .comp-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px; justify-content: center; }
+  .scen {
+    display: flex; align-items: baseline; gap: 8px;
+    background: var(--paper-warm);
+    border: 1px solid var(--line-soft);
+    border-radius: 9px;
+    padding: 5px 9px;
+    font-size: 10px; line-height: 1.5; color: var(--muted);
+  }
+  .scen-tag {
+    flex-shrink: 0; font-family: var(--mono); font-size: 8.2px; font-weight: 700; letter-spacing: .03em;
+    border-radius: 5px; padding: 1px 6px; white-space: nowrap;
+  }
+  .scen-tag.short { background: var(--forest); color: var(--cream); }
+  .scen-tag.long { background: var(--terra); color: #FFF9F2; }
+  .scen b { color: var(--forest); font-weight: 600; }
+  .scen .m { font-family: var(--mono); font-size: 9px; color: var(--forest); }
+  .scen .arr { color: var(--terra); font-family: var(--mono); font-weight: 700; }
+  .comp-warn {
+    display: flex; align-items: baseline; gap: 6px;
+    padding: 1px 3px 0 10px;
+    font-size: 9.8px; line-height: 1.5; color: var(--muted);
+  }
+  .comp-warn::before { content: ""; width: 3px; height: 3px; border-radius: 50%; background: var(--terra); flex-shrink: 0; transform: translateY(-2px); }
+  .comp-warn b { color: var(--terra-deep); font-weight: 700; }
+  .comp-warn .m { font-family: var(--mono); font-size: 8.9px; color: var(--forest); }
+
+  /* ===== test strip ================================================== */
+  .tests { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; }
+  .test {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 8px 10px 8px;
+    display: flex; align-items: flex-start; gap: 8px;
+  }
+  .test .t-no {
+    flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center;
+    width: 22px; height: 22px; border-radius: 7px;
+    background: var(--sage-tint); color: var(--forest);
+    font-family: var(--mono); font-size: 8.5px; font-weight: 700;
+    border: 1px solid rgba(33,60,51,.11);
+  }
+  .test:nth-child(2) .t-no { background: var(--terra-soft); color: var(--terra-deep); border-color: rgba(216,111,69,.2); }
+  .test:nth-child(3) .t-no { background: var(--gold-soft); color: #855A20; border-color: rgba(168,117,42,.24); }
+  .test:nth-child(4) .t-no { background: var(--forest); color: var(--cream); border-color: var(--forest); }
+  .test .t-t { font-size: 11.3px; font-weight: 600; color: var(--forest); line-height: 1.35; }
+  .test .t-d { font-size: 9.2px; color: var(--muted); line-height: 1.45; margin-top: 2px; }
+
+  .sec-gap { margin-top: 13px; }
+</style>
+</head>
+<body>
+<div class="canvas" id="mem-canvas">
+
+  <header class="masthead">
+    <div class="mast-main">
+      <div class="eyebrow">
+        <span class="no">FIG. 04</span><span class="rule"></span>
+        <span>Memory Architecture</span><span class="cn">记忆架构 · 三层边界</span>
+      </div>
+      <h1>三层记忆边界</h1>
+      <p class="lede">对话的归对话，人的归人。thread 保存完整会话，成员画像保存稳定事实；两者互补、各不越界。</p>
+    </div>
+    <div class="mast-side">
+      <div class="brand">
+        <svg width="42" height="42" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+          <path d="M5.5 22.5 22 8l16.5 14.5" stroke="#213C33" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M10.3 20.6v13.2a2 2 0 0 0 2 2h19.4a2 2 0 0 0 2-2V20.6" stroke="#213C33" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="30.6" cy="13.4" r="3.9" fill="#D86F45"/>
+          <rect x="19.4" y="24.2" width="5.4" height="7" rx="1.2" fill="#E7B15F" stroke="#213C33" stroke-width="1.6"/>
+        </svg>
+        <div>
+          <span class="brand-cn">拾光家</span>
+          <span class="brand-en">SHIGUANG HOME</span>
+        </div>
+      </div>
+      <div class="plate-meta"><span>系统设计图版</span><span class="sep"></span><b>04 / 05</b></div>
+    </div>
+  </header>
+
+  <!-- ===== data flow: write path ===== -->
+  <section style="margin-top:14px;">
+    <div class="sec-head">
+      <span class="sec-tag terra">A</span>
+      <span class="sec-title">数据流 · 一轮对话写入两种记忆</span><span class="sec-en">Write Path</span>
+      <span class="sec-rule"></span>
+      <span class="sec-note">同样的对话，分流成「完整会话」与「稳定画像」</span>
+    </div>
+    <div class="wf">
+      <div class="wf-node turn" id="wf-turn">
+        <div class="wf-k">ONE TURN · 对话回合</div>
+        <div class="wf-t">一次对话回合</div>
+        <div class="wf-code">message · member_id · thread_id</div>
+        <div class="wf-d">提问 + 工具调用 + 回答<br>同时带着两把隔离键。</div>
+      </div>
+      <span class="flow-arrow"><svg width="24" height="10" viewBox="0 0 24 10" fill="none"><path d="M0 5h20M16 1l4 4-4 4" stroke="#D86F45" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <div class="wf-node agent" id="wf-agent">
+        <div class="wf-k">AGENT TURN</div>
+        <div class="wf-t">create_agent</div>
+        <div class="wf-d">一轮 ReAct 执行；完整轨迹交给 checkpointer，稳定事实由工具写入画像。</div>
+      </div>
+      <div class="wf-lanes">
+        <div class="wf-lane short" id="wf-short">
+          <div class="wl-head"><span class="wl-no">1</span><span class="wl-k">WRITE · 短记忆</span><span class="wl-r">checkpointer</span></div>
+          <div class="wl-line"><b>完整消息 + 工具轨迹</b><span class="ar">→</span><span class="m">PostgresSaver</span><span class="m">· thread_id</span><span>归档</span></div>
+        </div>
+        <div class="wf-lane long" id="wf-long">
+          <div class="wl-head"><span class="wl-no">2</span><span class="wl-k">WRITE · 长记忆</span><span class="wl-r">PostgresStore + langmem</span></div>
+          <div class="wl-line"><b>稳定偏好 / 过敏 / 作息</b><span class="ar">→</span><span class="m">manage_memory</span><span class="ar">→</span><span class="m">PostgresStore</span><span class="m">· ("family_profiles", member_id)</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== two-column compare ===== -->
+  <section class="sec-gap">
+    <div class="sec-head">
+      <span class="sec-tag">B</span>
+      <span class="sec-title">两栏对照 · 短记忆与长记忆</span><span class="sec-en">Compare</span>
+      <span class="sec-rule"></span>
+      <span class="sec-note">两套类、两把键、两种记录内容与生命周期</span>
+    </div>
+    <div class="compare">
+      <!-- short-term -->
+      <div class="mem-col short">
+        <div class="col-head">
+          <div class="ch-top">
+            <span class="ch-no">①</span>
+            <span class="ch-k">SHORT-TERM · THREAD SESSION</span>
+            <span class="ch-badge">thread_id 隔离</span>
+          </div>
+          <div class="ch-title">thread 会话 · 短记忆<span class="s">完整对话，一字不落地记住</span></div>
+        </div>
+        <div class="col-rows">
+          <div class="crow"><span class="rl">实现类</span><span class="rv"><span class="m">PostgresSaver</span> <span class="dim">（持久化 · 重启仍记得）</span><span class="sep-dot">/</span><span class="m">InMemorySaver</span> <span class="dim">（进程内 · 重启清空）</span></span></div>
+          <div class="crow"><span class="rl">隔离键</span><span class="rv"><span class="m">thread_id</span> <span class="dim">· 按会话隔离；默认 = member_id，也可新建如</span> <span class="tag-inline">dad-m4x2k9</span></span></div>
+          <div class="crow"><span class="rl">记录内容</span><span class="rv">完整消息历史 + 工具执行轨迹 + checkpoint 状态快照</span></div>
+          <div class="crow"><span class="rl">落库表</span><span class="rv"><span class="m">checkpoints</span><span class="sep-dot">·</span><span class="m">checkpoint_blobs</span><span class="sep-dot">·</span><span class="m">checkpoint_writes</span></span></div>
+          <div class="crow"><span class="rl">读写入口</span><span class="rv">同一 <span class="m">thread_id</span> 自动带入历史、写回本轮<span class="sep-dot">·</span><span class="dim">无需手写查询</span></span></div>
+          <div class="crow"><span class="rl">典型用途</span><span class="rv">同一 thread 连续追问<span class="sep-dot">·</span>指代消解「那爷爷呢？」能接上</span></div>
+        </div>
+        <div class="col-foot"><span class="fo-k">SCOPE</span><span>以 <span class="m">thread_id</span> 为边界：不同 thread 互不可见</span></div>
+      </div>
+
+      <!-- long-term -->
+      <div class="mem-col long">
+        <div class="col-head">
+          <div class="ch-top">
+            <span class="ch-no">②</span>
+            <span class="ch-k">LONG-TERM · MEMBER PROFILE</span>
+            <span class="ch-badge">member_id 隔离</span>
+          </div>
+          <div class="ch-title">成员画像 · 长记忆<span class="s">稳定事实，跨新会话仍可召回</span></div>
+        </div>
+        <div class="col-rows">
+          <div class="crow"><span class="rl">实现类</span><span class="rv"><span class="m">PostgresStore</span> + <span class="m">langmem</span> <span class="dim">· 按 namespace 读写，向量语义检索</span></span></div>
+          <div class="crow"><span class="rl">隔离键</span><span class="rv"><span class="m">namespace = ("family_profiles", member_id)</span></span></div>
+          <div class="crow"><span class="rl">记录内容</span><span class="rv"><b>仅稳定偏好 / 过敏 / 作息 / 饮食</b><span class="sep-dot">·</span>不存整段对话</span></div>
+          <div class="crow"><span class="rl">落库表</span><span class="rv"><span class="m">store</span> <span class="dim">（画像正文）</span><span class="sep-dot">·</span><span class="m">store_vectors</span> <span class="dim">（语义检索向量）</span></span></div>
+          <div class="crow"><span class="rl">读写入口</span><span class="rv"><span class="m">manage_memory</span> <span class="dim">写入 / 更新</span><span class="sep-dot">·</span><span class="m">search_memory</span> <span class="dim">按需检索</span></span></div>
+          <div class="crow"><span class="rl">典型用途</span><span class="rv">新建 thread 的第一句，就记得「爸爸不吃辣」</span></div>
+        </div>
+        <div class="col-foot"><span class="fo-k">SCOPE</span><span>以 <span class="m">("family_profiles", member_id)</span> 为边界：独立于 thread，不随会话切换而丢失</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== complement ===== -->
+  <section class="sec-gap">
+    <div class="sec-head">
+      <span class="sec-tag gold">C</span>
+      <span class="sec-title">互补关系 · 不是二选一</span><span class="sec-en">Complement</span>
+      <span class="sec-rule"></span>
+      <span class="sec-note">新 thread 关闭短期历史，仍可查画像</span>
+    </div>
+    <div class="comp">
+      <div class="comp-lead">
+        <div class="cl-top"><span class="comp-num">③</span><span class="comp-kicker">COMPLEMENTARY</span></div>
+        <div class="comp-title">一个记住「刚才」，<br>一个记住「这个人」</div>
+        <div class="comp-sub">短记忆负责上下文连续，长记忆负责稳定偏好。</div>
+      </div>
+      <div class="comp-body">
+        <div class="scen">
+          <span class="scen-tag short">同一 thread</span>
+          <span><b>连续追问</b>：checkpointer 历史 + 按需画像 <span class="arr">→</span> 知道上一轮聊了什么，也懂长期偏好。</span>
+        </div>
+        <div class="scen">
+          <span class="scen-tag long">新 thread</span>
+          <span><b>关闭短期历史</b>：checkpointer 为空 × <span class="m">search_memory</span> 命中画像 <span class="arr">→</span> 仍能按成员查画像、给个性化回答，但不回放上一轮原话。</span>
+        </div>
+        <div class="comp-warn"><span><b>边界：</b>长期画像跨新会话可召回，但<b>不替代完整对话</b>——它只存稳定事实，完整对话只在 thread checkpointer 中。</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== tests ===== -->
+  <section class="sec-gap">
+    <div class="sec-head">
+      <span class="sec-tag">D</span>
+      <span class="sec-title">验证 · 四个测试场景</span><span class="sec-en">Checklist</span>
+      <span class="sec-rule"></span>
+      <span class="sec-note">把边界跑一遍，记忆才可信</span>
+    </div>
+    <div class="tests">
+      <div class="test">
+        <span class="t-no">T1</span>
+        <div><div class="t-t">同一 thread 连续提问</div><div class="t-d">历史自动带入，「那爷爷呢？」指代可解</div></div>
+      </div>
+      <div class="test">
+        <span class="t-no">T2</span>
+        <div><div class="t-t">重启后端后继续追问</div><div class="t-d">PostgresSaver 恢复同一 thread 的完整历史</div></div>
+      </div>
+      <div class="test">
+        <span class="t-no">T3</span>
+        <div><div class="t-t">新建 thread 查画像</div><div class="t-d">短期历史为空；search_memory 仍命中成员画像</div></div>
+      </div>
+      <div class="test">
+        <span class="t-no">T4</span>
+        <div><div class="t-t">不同成员互相隔离</div><div class="t-d">dad / mom 的 thread 与 namespace 互不可见</div></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="colophon">
+    <div class="col-left"><span class="mark"></span><span>拾光家 · 基于 LangChain 与 RAG 的家庭生活小助手</span></div>
+    <div class="col-mid">把琐碎交给助手，把时间留给家人。</div>
+    <div class="col-right">MEMORY ARCHITECTURE · 04 / 05</div>
+  </footer>
+</div>
+
+<script src="wires.js"></script>
+<script>
+  createWiring([
+    { from: '#wf-agent', to: '#wf-short', fromSide: 'right', toSide: 'left', fromT: 0.25, toT: 0.5, color: 'forest', width: 1.7 },
+    { from: '#wf-agent', to: '#wf-long', fromSide: 'right', toSide: 'left', fromT: 0.77, toT: 0.5, color: 'terra', width: 1.7 }
+  ]);
+</script>
+</body>
+</html>
